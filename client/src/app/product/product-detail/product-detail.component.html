@@ -1,0 +1,138 @@
+<div class="container row rounded-3 p-2 pt-5 pb-3" style="background-color: white">
+  <div class="col-6 pe-4">
+    <gallery [items]="images" imageSize="cover" [dots]="true"></gallery>
+    <div class="d-flex justify-content-between m-0 mt-3">
+      <p class=" text-secondary" style="font-size: 15px">Bạn có sản phẩm tương tự? <span><button
+        class="btn btn-link text-decoration-none text-danger p-0">Đăng bán</button></span></p>
+      <div class="d-flex gap-4 ms-3">
+        <div class="d-flex align-items-center gap-1">
+          <i class="fa fa-flag-o"></i>
+          <p class=" text-secondary" style="font-size: 14px">Báo cáo</p>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+          <i class="fa fa-share-alt"></i>
+          <p class=" text-secondary" style="font-size: 14px">Chia sẻ</p>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+          <i class="fa fa-heart-o"></i>
+          <p class=" text-secondary" style="font-size: 14px">Yêu thích</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-6 d-flex flex-column gap-4" *ngIf="sku != null && product != null">
+    <h4 class="mb-0"><strong>{{ product.productName }}</strong></h4>
+    <h3 class="text-danger"><strong>{{ sku.price | currency:'VND':'symbol':'1.0-0' }}</strong></h3>
+    <div class="d-flex">
+      <h6 class="w-25">Vận chuyển: </h6>
+      <h6><span><i class="fa fa-map-marker"></i></span> Từ {{ address === null ? "address null" : address.provinceName }} tới</h6>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <div class="card p-1 position-relative" [class.border-primary]="s === sku" style="width: 80px; height: 100px"
+           *ngFor="let s of product.skUs">
+        <div (click)="changeSku(s)">
+          <img [src]="getMainPhoto(s)" class="card-img-top" alt="Product Image">
+          <div class="border-top border-secondary position-absolute start-0 w-100" style="bottom: 22px;"></div>
+          <p class="card-title mt-1" style="font-size: 12px;">
+            {{ s.price | currency:'VND':'symbol':'1.0-0' }}
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="d-flex w-100">
+      <h6 class="w-25">Loại hàng: </h6>
+      <h6>{{ sku.type }}</h6>
+    </div>
+    <div class="d-flex gap-3 align-items-center">
+      <p class="m-0">Số lượng</p>
+      <div class="input-group w-25">
+        <button class="btn btn-outline-secondary" (click)="decrease()">-</button>
+        <input type="text" class="form-control text-center text-danger" [(ngModel)]="quantity" readonly>
+        <button class="btn btn-outline-secondary" (click)="increase()">+</button>
+      </div>
+      <p class="m-0">{{ sku.quantity }} sản phẩm có sẵn</p>
+    </div>
+
+    <div class="d-flex gap-3">
+      <button (click)="addToCart()" class="btn btn-outline-danger fw-bold w-50 p-2" style="font-size: 15px">Thêm vào giỏ hàng</button>
+      <button class="btn btn-danger fw-bold w-50 p-2" style="font-size: 15px">Mua hàng</button>
+    </div>
+  </div>
+</div>
+<div class="container row rounded-3 p-4 mt-4" style="background-color: white">
+  <h6 class="mb-4"><strong>Thông tin người bán</strong></h6>
+  <div class="row">
+    <div class="col-6 d-flex align-items-center gap-4">
+      <div style="position: relative; display: inline-block; width: 15%;">
+        <img style="width: 86px; height: 86px; border-radius: 86px" [src]="memberDetail?.photoUrl">
+        <span [class.is-online]="(presenceService.onlineUsers$ | async)?.includes(memberDetail?.userName || '')">
+        <i
+          class="fa fa-circle"
+          style="position: absolute; bottom: 0; right: 10px;"
+        ></i>
+      </span>
+      </div>
+      
+      <div class="d-flex flex-column gap-1">
+        <h6><strong>{{memberDetail?.firstName}} {{memberDetail?.lastName}}</strong></h6>
+        <div class="d-flex gap-4">
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa fa-star" style="color: #F7C544"></i>
+            <p>{{reviews.decimalrating || 0}}</p>
+            <p>({{reviews.count || 0}} đánh giá)</p>
+          </div>
+          <div>
+            {{memberDetail?.productCount}} sản phẩm
+          </div>
+          <div>
+            24 đã bán
+          </div>
+        </div>
+        <div>
+          <button (click)="navigateToChatMessage()" class="btn btn-danger me-2" style="width: 120px;"><span><i class="fa fa-building-o me-2"></i></span>Chat Ngay</button>
+          <button (click)="navigateToMemberDetail()" class="btn btn-secondary" style="width: 120px;"><span><i class="fa fa-building-o me-2"></i></span>Xem
+            Shop
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 d-flex gap-5">
+      <div class="d-flex flex-column gap-2 align-items-center">
+        <img class="" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCjxwYXRoIGQ9Ik0zOS42NDI5IDIwQzM5LjY0MjkgMzAuODQ4NSAzMC44NDg0IDM5LjY0MjkgMjAgMzkuNjQyOUM5LjE1MTU1IDM5LjY0MjkgMC4zNTcxNDMgMzAuODQ4NSAwLjM1NzE0MyAyMEMwLjM1NzE0MyA5LjE1MTU1IDkuMTUxNTUgMC4zNTcxNDMgMjAgMC4zNTcxNDNDMzAuODQ4NCAwLjM1NzE0MyAzOS42NDI5IDkuMTUxNTUgMzkuNjQyOSAyMFoiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNFRkVGRUYiIHN0cm9rZS13aWR0aD0iMC43MTQyODYiLz4NCjxwYXRoIGQ9Ik0xMS4xNzk3IDEyLjQ2NDhMMjAuMDAwMSA5Ljg5MDYyTDI4LjgxMjEgMTIuNDY0OFYxNy43NDM3QzI4LjgxMjEgMjMuMjkyMyAyNS4yNjEyIDI4LjIxODIgMTkuOTk3MSAyOS45NzIyQzE0LjczMTcgMjguMjE4MyAxMS4xNzk3IDIzLjI5MTIgMTEuMTc5NyAxNy43NDEzVjEyLjQ2NDhaIiBmaWxsPSIjNjlBQ0ZCIi8+DQo8cGF0aCBkPSJNMTUuNTg1OSAxOS4xOTg5TDE5LjAxNDUgMjIuNjI3NUwyNC44OTE5IDE2Ljc1IiBzdHJva2U9IndoaXRlIiBzdHJva2Utd2lkdGg9IjEuODAxMjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KPC9zdmc+DQo=">
+        <p>Đáng tin cậy</p>
+      </div>
+      <div class="d-flex flex-column gap-2 align-items-center">
+        <img class=""
+             src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDEiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MSA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCjxwYXRoIGQ9Ik00MC4xNDI5IDIwQzQwLjE0MjkgMzAuODQ4NSAzMS4zNDg0IDM5LjY0MjkgMjAuNSAzOS42NDI5QzkuNjUxNTUgMzkuNjQyOSAwLjg1NzE0MyAzMC44NDg1IDAuODU3MTQzIDIwQzAuODU3MTQzIDkuMTUxNTUgOS42NTE1NSAwLjM1NzE0MyAyMC41IDAuMzU3MTQzQzMxLjM0ODQgMC4zNTcxNDMgNDAuMTQyOSA5LjE1MTU1IDQwLjE0MjkgMjBaIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRUZFRkVGIiBzdHJva2Utd2lkdGg9IjAuNzE0Mjg2Ii8+DQo8cmVjdCB4PSI5LjE2MTgzIiB5PSIxMi4zOTYyIiB3aWR0aD0iMjMuNDM2NyIgaGVpZ2h0PSIxNy4zOTg5IiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjQ0RDRENEIiBzdHJva2Utd2lkdGg9IjAuNzE0Mjg2Ii8+DQo8cmVjdCB4PSI4LjgwNDY5IiB5PSIxMi4wMzkxIiB3aWR0aD0iMjQuMTUwOSIgaGVpZ2h0PSI2Ljc5MjQ2IiBmaWxsPSIjNjlBQ0ZCIi8+DQo8cmVjdCB4PSIxNC41MjM0IiB5PSI5LjgxMjUiIHdpZHRoPSIwLjYzNTU1MSIgaGVpZ2h0PSIyLjU0MjIxIiBmaWxsPSIjQ0RDRENEIi8+DQo8cmVjdCB4PSIyNy4yMzQ0IiB5PSI5LjgxMjUiIHdpZHRoPSIwLjYzNTU1MSIgaGVpZ2h0PSIyLjU0MjIxIiBmaWxsPSIjQ0RDRENEIi8+DQo8L3N2Zz4NCg==">
+        <p>Thành viên từ</p>
+      </div>
+      <div class="d-flex flex-column gap-2 align-items-center">
+        <img class=""
+             src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCjxwYXRoIGQ9Ik0zOS42NDI5IDIwQzM5LjY0MjkgMzAuODQ4NSAzMC44NDg0IDM5LjY0MjkgMjAgMzkuNjQyOUM5LjE1MTU1IDM5LjY0MjkgMC4zNTcxNDMgMzAuODQ4NSAwLjM1NzE0MyAyMEMwLjM1NzE0MyA5LjE1MTU1IDkuMTUxNTUgMC4zNTcxNDMgMjAgMC4zNTcxNDNDMzAuODQ4NCAwLjM1NzE0MyAzOS42NDI5IDkuMTUxNTUgMzkuNjQyOSAyMFoiIGZpbGw9IndoaXRlIiBzdHJva2U9IiNFRkVGRUYiIHN0cm9rZS13aWR0aD0iMC43MTQyODYiLz4NCjxwYXRoIGQ9Ik0yNC41Mjk1IDE2Ljk5ODFDMjQuNTI5NSAyMC4xNDY3IDIxLjIwNCAyMi42NTg1IDE3LjE3MSAyMi42NTg1QzE1LjcyMDUgMjIuNjU4NSAxNC4zNDA4IDIyLjM0MDEgMTMuMjA4NyAyMS43NzRDMTIuNDMwNCAyMi4yMzM5IDExLjM2OTEgMjIuNjU4NSAxMC4wOTU1IDIyLjY1ODVDOS45NTQwMSAyMi42NTg1IDkuODgzMjUgMjIuNjIzMSA5LjgxMjUgMjIuNTE3QzkuNzc3MTIgMjIuNDEwOCA5LjgxMjUgMjIuMjY5MyA5Ljg4MzI1IDIyLjE5ODZDOS44ODMyNSAyMi4xOTg2IDEwLjY2MTYgMjEuMzQ5NSAxMS4xNTY4IDIwLjI1MjhDMTAuMzA3OCAxOS4zMzMgOS44MTI1IDE4LjIzNjMgOS44MTI1IDE2Ljk5ODFDOS44MTI1IDEzLjg4NDkgMTMuMTAyNiAxMS4zMzc3IDE3LjE3MSAxMS4zMzc3QzIxLjIwNCAxMS4zMzc3IDI0LjUyOTUgMTMuODg0OSAyNC41Mjk1IDE2Ljk5ODFaTTI4Ljg0NTUgMjQuNzgxMUMyOS4zMDU0IDI1Ljg3NzggMzAuMDgzNyAyNi43MjY5IDMwLjA4MzcgMjYuNzI2OUMzMC4xODk5IDI2Ljc5NzYgMzAuMTg5OSAyNi45MzkxIDMwLjE1NDUgMjcuMDQ1M0MzMC4xMTkxIDI3LjE1MTQgMzAuMDEzIDI3LjE4NjggMjkuOTA2OCAyNy4xODY4QzI4LjU5NzkgMjcuMTg2OCAyNy41MzY2IDI2Ljc2MjIgMjYuNzU4MyAyNi4zMDIzQzI1LjYyNjIgMjYuODY4NCAyNC4yODE4IDI3LjE4NjggMjIuODMxNCAyNy4xODY4QzE5Ljc1MzUgMjcuMTg2OCAxNy4xMzU2IDI1Ljc3MTcgMTYuMDM4OSAyMy43NTUyQzE2LjM5MjcgMjMuNzkwNSAxNi43ODE4IDIzLjc5MDUgMTcuMTcxIDIzLjc5MDVDMjEuODQwOCAyMy43OTA1IDI1LjY2MTYgMjAuNzQ4MSAyNS42NjE2IDE2Ljk5ODFDMjUuNjYxNiAxNi43ODU4IDI1LjYyNjIgMTYuNTM4MiAyNS41OTA4IDE2LjI5MDVDMjguMjc5NSAxNy4xMzk2IDMwLjE4OTkgMTkuMTkxNSAzMC4xODk5IDIxLjUyNjRDMzAuMTg5OSAyMi43NjQ2IDI5LjY1OTIgMjMuODYxMyAyOC44NDU1IDI0Ljc4MTFaIiBmaWxsPSIjNjlBQ0ZCIi8+DQo8L3N2Zz4NCg==">
+        <p>Phản hồi nhanh</p>
+      </div>
+      <div class="d-flex flex-column gap-2 align-items-center">
+        <img class=""
+             src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDEiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MSA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4NCjxwYXRoIGQ9Ik00MC4xNDI5IDIwQzQwLjE0MjkgMzAuODQ4NSAzMS4zNDg0IDM5LjY0MjkgMjAuNSAzOS42NDI5QzkuNjUxNTUgMzkuNjQyOSAwLjg1NzE0MyAzMC44NDg1IDAuODU3MTQzIDIwQzAuODU3MTQzIDkuMTUxNTUgOS42NTE1NSAwLjM1NzE0MyAyMC41IDAuMzU3MTQzQzMxLjM0ODQgMC4zNTcxNDMgNDAuMTQyOSA5LjE1MTU1IDQwLjE0MjkgMjBaIiBmaWxsPSJ3aGl0ZSIgc3Ryb2tlPSIjRUZFRkVGIiBzdHJva2Utd2lkdGg9IjAuNzE0Mjg2Ii8+DQo8cGF0aCBkPSJNMzIuMzg4IDIyLjY1ODVDMzIuNjcxIDIyLjY1ODUgMzIuOTU0IDIyLjk0MTUgMzIuOTU0IDIzLjIyNDVWMjQuMzU2NkMzMi45NTQgMjQuNjc1IDMyLjY3MSAyNC45MjI2IDMyLjM4OCAyNC45MjI2SDMwLjY4OTlDMzAuNjg5OSAyNi43OTc2IDI5LjE2ODYgMjguMzE4OCAyNy4yOTM2IDI4LjMxODhDMjUuNDE4NiAyOC4zMTg4IDIzLjg5NzQgMjYuNzk3NiAyMy44OTc0IDI0LjkyMjZIMTkuMzY5MUMxOS4zNjkxIDI2Ljc5NzYgMTcuODQ3OSAyOC4zMTg4IDE1Ljk3MjkgMjguMzE4OEMxNC4wOTc5IDI4LjMxODggMTIuNTc2NyAyNi43OTc2IDEyLjU3NjcgMjQuOTIyNkgxMi4wMTA2QzExLjA1NTQgMjQuOTIyNiAxMC4zMTI1IDI0LjE3OTcgMTAuMzEyNSAyMy4yMjQ1VjExLjkwMzdDMTAuMzEyNSAxMC45ODM5IDExLjA1NTQgMTAuMjA1NiAxMi4wMTA2IDEwLjIwNTZIMjMuMzMxNEMyNC4yNTEyIDEwLjIwNTYgMjUuMDI5NSAxMC45ODM5IDI1LjAyOTUgMTEuOTAzN1YxMy42MDE5SDI2LjU4NjFDMjcuMDEwNiAxMy42MDE5IDI3LjQ3MDUgMTMuODE0MSAyNy43ODg5IDE0LjEzMjVMMzEuMjkxMyAxNy42MzQ5QzMxLjYwOTcgMTcuOTUzMyAzMS44MjE5IDE4LjQxMzIgMzEuODIxOSAxOC44Mzc3VjIyLjY1ODVIMzIuMzg4Wk0xNS45NzI5IDI2LjYyMDdDMTYuODkyNyAyNi42MjA3IDE3LjY3MSAyNS44Nzc4IDE3LjY3MSAyNC45MjI2QzE3LjY3MSAyNC4wMDI4IDE2Ljg5MjcgMjMuMjI0NSAxNS45NzI5IDIzLjIyNDVDMTUuMDE3NyAyMy4yMjQ1IDE0LjI3NDggMjQuMDAyOCAxNC4yNzQ4IDI0LjkyMjZDMTQuMjc0OCAyNS44Nzc4IDE1LjAxNzcgMjYuNjIwNyAxNS45NzI5IDI2LjYyMDdaTTI3LjI5MzYgMjYuNjIwN0MyOC4yMTM1IDI2LjYyMDcgMjguOTkxOCAyNS44Nzc4IDI4Ljk5MTggMjQuOTIyNkMyOC45OTE4IDI0LjAwMjggMjguMjEzNSAyMy4yMjQ1IDI3LjI5MzYgMjMuMjI0NUMyNi4zMzg0IDIzLjIyNDUgMjUuNTk1NSAyNC4wMDI4IDI1LjU5NTUgMjQuOTIyNkMyNS41OTU1IDI1Ljg3NzggMjYuMzM4NCAyNi42MjA3IDI3LjI5MzYgMjYuNjIwN1pNMzAuMTIzOCAxOS4yNjIyVjE4LjgzNzdMMjYuNTg2MSAxNS4zSDI1LjAyOTVWMTkuMjYyMkgzMC4xMjM4WiIgZmlsbD0iIzY5QUNGQiIvPg0KPC9zdmc+DQo=">
+        <p>Giao hàng nhanh</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="container row rounded-3 p-4 mt-4" style="background-color: white">
+  <h6 class="mb-3"><strong>Mô tả sản phẩm</strong></h6>
+  <p *ngIf="product != null">{{product.productDescription}}</p>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+

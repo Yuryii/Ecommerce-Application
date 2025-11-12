@@ -1,0 +1,90 @@
+<div *ngIf="orderDetail != null">
+  <div class="bg-secondary d-flex justify-content-between p-3">
+    <div class="text-light">
+      <h6>{{translateStatus(orderDetail.status)}}</h6>
+      <p class="mt-2">{{translateStatusDescription(orderDetail.status)}}</p>
+    </div>
+    <div>
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzIiIGhlaWdodD0iNzMiIHZpZXdCb3g9IjAgMCA3MiA3MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgY2xpcC1wYXRoPSJ1cmwoI2NsaXAwXzRfMjg3NSkiPgo8cGF0aCBkPSJNMzIuNjk0MyAwLjAwMzQxNzk3SDMzLjkzMDFDMzQuNDEzNiAwLjIxNzI3MyAzNC45MTI2IDAuNDAzNDM1IDM1LjM3OTEgMC42NDgwNkM0NC45OTI1IDUuNjg5MyA1NC42MDU5IDEwLjczMTYgNjQuMjE5MiAxNS43NzQ5QzY1Ljg0NzQgMTYuNjE5NSA2Ni42MjEzIDE3Ljg1MDMgNjYuNjEzNiAxOS42OTY2QzY2LjU4MjcgMjcuNDk2OSA2Ni42MDQzIDM1LjI5ODggNjYuNTkwNCA0My4wOTkxQzY2LjU5MDQgNDMuNTc3NiA2Ni43MDc4IDQzLjg4MjIgNjcuMTIwMiA0NC4xNzZDNjkuNDAxOCA0NS43OTE1IDcwLjg3MjQgNDcuOTgzOSA3MS42MTU0IDUwLjY2NEM3MS43NTYgNTEuMTczMyA3MS44NzM0IDUxLjY4ODcgNzIuMDAxNiA1Mi4yMDI1VjU0Ljk3MTlDNzEuOTM5MSA1NS4xMzc2IDcxLjg4NzUgNTUuMzA3MiA3MS44NDcxIDU1LjQ3OTZDNzAuNTI2NCA2My44MDc2IDYxLjA0NjQgNjguMDM4NiA1My45MTc0IDYzLjQ1OTlDNTMuNDA5MiA2My4xMzM4IDUzLjA2MDEgNjMuMTM1MyA1Mi41NDQxIDYzLjQwOTJDNDYuODQyNSA2Ni40MzA4IDQxLjExMzEgNjkuNDA5NCAzNS40MTkyIDcyLjQzNzJDMzMuOTczNCA3My4yMDY1IDMyLjYzODcgNzMuMTkyNyAzMS4xODk4IDcyLjQyOEMyMS42NjA4IDY3LjM4ODggMTIuMTEyOCA2Mi4zNzYzIDIuNTQ1NzggNTcuMzkwNUMwLjc2OTMzMyA1Ni40NjczIC0wLjAwNzY2NjY3IDU1LjE3MDQgNS42OTg5N2UtMDUgNTMuMTY3MkMwLjA0NjM5OSA0Mi4wNjcyIDAuMDQ2Mzk5IDMwLjk2NTcgNS42OTg5N2UtMDUgMTkuODYyN0M1LjY5ODk3ZS0wNSAxNy44OTAzIDAuNzcyNDIzIDE2LjYwMSAyLjUyMTA2IDE1LjcwODdDNy4yMTcwNSAxMy4zMDI0IDExLjg2OTggMTAuODEgMTYuNTQ4OCA4LjM3M0MyMS45Mjk2IDUuNTY5ODEgMjcuMzExNCAyLjc3OTk1IDMyLjY5NDMgMC4wMDM0MTc5N1pNMS45MTI0NCAxOS4xNDczQzEuOTAwMDggMTkuNDI4OSAxLjg4OTI2IDE5LjU1NjYgMS44ODkyNiAxOS42ODI3QzEuODgzMDkgMzAuOTY1MiAxLjg3NTM2IDQyLjI0NzggMS44NjYwOSA1My41MzAzQzEuODY2MDkgNTQuNTUzNCAyLjM0MTg3IDU1LjE2MjcgMy4yMzE2NCA1NS42MjczQzExLjI0NjcgNTkuODExMSAxOS4yNTQ2IDY0LjAwODcgMjcuMjU1MyA2OC4yMjAxTDMyLjM0MzcgNzAuODg3OVYzNC40NjY0TDIxLjc0MDYgMjkuMTRWMzAuMTQ0N0MyMS43NDA2IDM0LjQ0MTMgMjEuNzQwNiAzOC43Mzg5IDIxLjc0MDYgNDMuMDM3NUMyMS43NDA2IDQ0LjA2NjggMjEuMjYxOCA0NC44MTMgMjAuMzI4NyA0NS4yMTQ2QzE5LjM5NTcgNDUuNjE2MSAxOC41MTY4IDQ1LjM4NTMgMTcuNzkzOCA0NC42Njg0QzE3LjIxMyA0NC4wODk5IDE2LjU4MjggNDMuNTQyMiAxNi4wOTQ2IDQyLjg5MTRDMTUuMzkwMiA0MS45NDgzIDE0LjYwODYgNDEuNzQ5OCAxMy40Njg2IDQyLjA0MjFDMTEuMzczOSA0Mi41Nzc1IDEwLjIzNTUgNDEuNTg4MiAxMC4yMzU1IDM5LjQwODJDMTAuMjM1NSAzNC41NzMxIDEwLjIzNTUgMjkuNzM4IDEwLjIzNTUgMjQuOTAyOUMxMC4yMTQyIDI0LjU5MzkgMTAuMjM0NSAyNC4yODM1IDEwLjI5NTcgMjMuOTc5OEMxMC40MzAxIDIzLjUwNDQgMTAuMjI0NiAyMy4zMDkgOS44MjQ1NiAyMy4xMTIxQzcuODI1NjcgMjIuMTI1OSA1Ljg0MDY5IDIxLjExMiAzLjg1MTA4IDIwLjEwNThDMy4yNDI0NSAxOS44MDU4IDIuNjI3NjUgMTkuNTAyNyAxLjkxMjQ0IDE5LjE0NzNaTTUxLjczNDcgNjEuNzMyMkM0Ny44NTkgNTcuNDA4OSA0Ny42NzIxIDUxLjg2NDEgNDkuOTczNyA0OC4wMzkzQzUzLjM5MjIgNDIuMzQ2NyA1OC40ODA2IDQwLjg3NDQgNjQuNjc4IDQyLjY5NDVWMTkuMTU1TDM0LjI3NzcgMzQuNDc1NlY3MC44OTg3TDUxLjczNDcgNjEuNzMyMlpNNTEuMzQzOSAxMS4xMzkzQzQ5LjAyNjggOS45MjA3NiA0Ni44MDA4IDguNzY4NCA0NC41OTY1IDcuNTgwNjZDNDQuNDA0MiA3LjQ2MTgxIDQ0LjE4MjUgNy4zOTg4NCA0My45NTYyIDcuMzk4ODRDNDMuNzI5OSA3LjM5ODg0IDQzLjUwODIgNy40NjE4MSA0My4zMTU5IDcuNTgwNjZDMzMuMzc3MSAxMi42MDY1IDIzLjQzMTEgMTcuNjIwMSAxMy40Nzc4IDIyLjYyMTNDMTIuNTMwOSAyMy4wOTUyIDEyLjEzMzkgMjMuNzQyOSAxMi4xNDAxIDI0Ljc5NjhDMTIuMTcyNiAyOS40MDE2IDEyLjE1NCAzNC4wMDY0IDEyLjE1NCAzOC42MTEyQzEyLjE1NCA0MC40Mzc0IDEyLjE2NjQgNDAuNDg2NyAxMy45NDI4IDQwLjA2MzZDMTUuMTM2OSAzOS43ODA1IDE2LjA0MzcgNDAuMDgzNiAxNi44Mzc2IDQwLjk2ODJDMTcuNTIzNSA0MS43Mjk4IDE4LjIzODcgNDIuNDY1MiAxOC45Njk0IDQzLjE4NTJDMTkuMTIzOCA0My4zMzkxIDE5LjQ1MTMgNDMuNDkyOSAxOS42MDc0IDQzLjQzMjlDMTkuNzYzNCA0My4zNzI5IDE5LjgyOTggNDMuMDM0NSAxOS44ODg1IDQyLjgwNTJDMTkuOTA5NCA0Mi42Mjc0IDE5LjkwOTQgNDIuNDQ3NyAxOS44ODg1IDQyLjI2OThDMTkuODg4NSAzOC4wNDk2IDE5LjkxNjMgMzMuODI3OSAxOS44NzYxIDI5LjYwNjJDMTkuODU5MSAyNy44MTIzIDIwLjYzMTUgMjYuNjE2OCAyMi4yMTk1IDI1LjgyMTRDMzAuMDcyOSAyMS44ODI4IDM3LjkxOTYgMTcuOTMxNCA0NS43NTk3IDEzLjk2NzFDNDcuNTkwMiAxMy4wNDA5IDQ5LjQxMyAxMi4xMTQ3IDUxLjM0MzkgMTEuMTM5M1pNNjMuNjEyMiAxNy41OTE5QzYzLjI3ODUgMTcuNDExOCA2My4wMzQ0IDE3LjI4NDEgNjIuNzg3MyAxNy4xNDg4QzU5Ljg4NjMgMTUuNjI0MSA1Ni45NzYgMTQuMTE0OCA1NC4wODg5IDEyLjU2MjRDNTMuNTcxNCAxMi4yODM5IDUzLjE4OTggMTIuMjk3OCA1Mi42NzcgMTIuNTYyNEM0Ni4xOTUzIDE1Ljg1MzggMzkuNzA3NCAxOS4xMzA5IDMzLjIxMzQgMjIuMzkzNkMyOS44MTQ5IDI0LjEwOSAyNi40MDQyIDI1LjgxOTkgMjIuODg2OCAyNy41ODkyQzIzLjE5NTggMjcuNzUzOCAyMy40MTY3IDI3Ljg3MjMgMjMuNjM3NiAyNy45ODQ2QzI2LjQyNTggMjkuMzkzOSAyOS4yMjc5IDMwLjc3NTUgMzEuOTk0NiAzMi4yMjYzQzMyLjkzMzggMzIuNzE4NiAzMy43NDAxIDMyLjY4NzkgMzQuNjczMSAzMi4yMTRDNDIuMTgzNiAyOC40MDA1IDQ5LjcwMTMgMjQuNjA1NSA1Ny4yMjYyIDIwLjgyODlDNTkuMzI4NiAxOS43NjI3IDYxLjQyNDggMTguNjk2NSA2My42MDc1IDE3LjU5MTlINjMuNjEyMlpNMTEuMTcgMjEuNzA0M0w0MS44ODcgNi4yMDY3NkM0MS41NTQ5IDYuMDE5MDYgNDEuMzM4NyA1Ljg4OTgyIDQxLjExNDcgNS43NzI4OUMzOC45NDEyIDQuNjI2NjkgMzYuNzUzOSAzLjUwNTEgMzQuNTk1OSAyLjMyOTY3QzMzLjY5MDcgMS44MzczNCAzMi44OTY3IDEuODc3MzQgMzEuOTkxNSAyLjM1NzM2QzI1LjEzNyA1Ljk4NTIxIDE4LjI3MjIgOS41OTM1NyAxMS4zOTcxIDEzLjE4MjRMMy4wMDkyIDE3LjU4NTdMMTEuMTcgMjEuNzA0M1pNNTQuMDY0MiA2MS4yMTIyQzU3LjAyNyA2NC4xODQ2IDYzLjUwNTYgNjQuMTkyMyA2Ni4zMzA5IDYxLjMxNjhMNjAuMTUyIDU1LjE2MjdMNTQuMDY0MiA2MS4yMTIyWk02MS41Nzc3IDUzLjY3MzRDNjIuNjczIDU0Ljc1MDMgNjMuNzE4NyA1NS43NjU4IDY0Ljc1MzcgNTYuNzkzNUM2NS43ODg3IDU3LjgyMTIgNjYuODAzNiA1OC44NTA1IDY3LjgzMjQgNTkuODg0NEM3MS4yMzA4IDU1Ljg5NjUgNzAuNDkyNCA1MC4xMTc4IDY3Ljc4MTQgNDcuNDUzMUM2NS44NDMzIDQ5LjM4NTUgNjMuOTA0NiA1MS4zMTc5IDYxLjk2NTUgNTMuMjUwM0M2MS44NTczIDUzLjM2MTEgNjEuNzYgNTMuNDc2NCA2MS41Nzc3IDUzLjY3NjRWNTMuNjczNFpNNTIuNjQ0NiA0Ny40NzMxQzQ5LjUwMSA1MC44NTc5IDQ5Ljc2NjcgNTYuODU4MSA1Mi42MzA2IDU5LjczOThMNTguNzkyNiA1My42MDU3TDUyLjY0NDYgNDcuNDczMVpNNTQuMTg5MyA0NS45NDU0TDYwLjIzNTQgNTIuMDA1Nkw2Ni4zNDAyIDQ1LjkyNjlDNjIuODgxNSA0My4wODIyIDU3LjIyOTMgNDMuMDgyMiA1NC4xODMxIDQ1Ljk0ODRMNTQuMTg5MyA0NS45NDU0WiIgZmlsbD0id2hpdGUiLz4KPC9nPgo8ZGVmcz4KPGNsaXBQYXRoIGlkPSJjbGlwMF80XzI4NzUiPgo8cmVjdCB3aWR0aD0iNzIiIGhlaWdodD0iNzMiIGZpbGw9IndoaXRlIi8+CjwvY2xpcFBhdGg+CjwvZGVmcz4KPC9zdmc+Cg==">
+    </div>
+  </div>
+  <div class="mt-2 p-3" style="background-color: white" *ngIf="orderDetail.status != 'ready_to_pick'">
+    <div class="d-flex justify-content-between">
+      <div class="d-flex gap-2">
+        <i class="fa fa-building-o"></i>
+        <p><strong>{{buyerName}}</strong></p>
+      </div>
+      <p>Mã đơn hàng: {{orderDetail.ghnCode}}</p>
+    </div>
+    <hr>
+    <div *ngFor="let item of orderDetail.items">
+      <div class="d-flex justify-content-between align-items-center">
+        <div class="d-flex gap-3 align-items-center">
+          <img src="{{item.category.level2}}" class="image">
+          <div>
+            <h6>
+              <strong>{{item.name}}</strong>
+            </h6>
+            <p>
+              Phân loại hàng: {{getAfterPipe(item.category.level1)}}
+            </p>
+            <p>x{{item.quantity}}</p>
+          </div>
+        </div>
+        <p>{{item.category.level3}} vnđ</p>
+      </div>
+      <h6 class="mt-3 text-primary"><strong>Thành tiền: {{orderDetail.cod_amount}} vnđ  </strong></h6>
+      <hr>
+    </div>
+    <div class="d-flex justify-content-around">
+      <div>
+        <h6 class="mb-4"><strong>Cập nhật đơn hàng</strong></h6>
+        <div *ngFor="let log of orderDetail.log.slice().reverse()" class="d-flex gap-3 justify-content-center align-items-center" style="height: 75px">
+          <p style="width: 55%" [ngClass]="orderDetail.status === log.status ? 'checked' : ''">{{formatDate(log.updated_date)}}</p>
+          <div class="side-bar d-flex align-items-center">
+            <div [ngClass]="orderDetail.status === log.status ? 'circle-checked' : 'circle'"></div>
+          </div>
+          <p style="width: 50%" [ngClass]="orderDetail.status === log.status ? 'checked' : ''">{{ translateStatus(log.status) }} </p>
+        </div>
+      </div>
+      <div>
+        <h6><strong>Địa chỉ nhận hàng</strong></h6>
+        <p>{{orderDetail.to_name}}</p>
+        <p>{{orderDetail.to_phone}}</p>
+        <p>{{orderDetail.to_address}}</p>
+      </div>
+      <div >
+        <h6 class="mb-4"><strong>Chi tiết thanh toán</strong></h6>
+        <p>Phương thức thanh toán: Ví VNPAY</p>
+        <p>Hình thức thanh toán: {{orderDetail.paymentMethod}}</p>
+        <p>Ngân hàng: {{orderDetail.bankCode}}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

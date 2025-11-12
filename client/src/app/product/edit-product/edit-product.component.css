@@ -1,0 +1,51 @@
+.preview-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.preview-container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.preview-item {
+  width: 20%;
+  min-width: 100px; /* Giới hạn tối thiểu */
+}
+
+.preview-img {
+  width: 100%;
+  height: auto;
+  border-radius: 5px;
+}
+
+/* Dropzone sẽ tự động điều chỉnh */
+.dropzone {
+  flex: 1; /* Mặc định chiếm toàn bộ chiều rộng */
+  min-height: 20%; /* Đảm bảo không bị quá nhỏ */
+  min-width: 20%;
+  padding: 20px;
+  border: 2px dashed #ccc;
+  border-radius: 5px;
+  text-align: center;
+  transition: flex 0.3s ease-in-out;
+}
+
+.tooltip-icon {
+  cursor: pointer;
+  font-weight: bold;
+  color: #888;
+  margin-left: 5px;
+}
+
+.dropzone-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+

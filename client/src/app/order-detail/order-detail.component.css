@@ -1,0 +1,37 @@
+.side-bar {
+  width: 5px;
+  min-height: 100%;
+  background-color: #F3F3F3;
+  position: relative; /* Định hướng cho absolute */
+}
+
+.circle {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #D9D9D9;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* căn giữa và tràn ra đều */
+}
+
+.circle-checked {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: #325D88;
+
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* căn giữa và tràn ra đều */
+}
+.image{
+  width: 100px;
+  height: 100px;
+}
+.checked{
+  color: #325D88;
+}

@@ -1,0 +1,6 @@
+{
+    "omnisharp.useModernNet": true, // Sử dụng .NET SDK hiện đại
+    "omnisharp.path": "latest",    // Sử dụng phiên bản mới nhất của OmniSharp
+    "dotnet.defaultSolution": "DNTUMarket.sln", // Đảm bảo không vô hiệu hóa solution
+    "dotnet.preferCSharpExtension": true // Ưu tiên sử dụng C# extension
+}

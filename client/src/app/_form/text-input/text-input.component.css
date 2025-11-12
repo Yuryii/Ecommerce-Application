@@ -1,0 +1,9 @@
+.invalid-feedback {
+  display: block !important; /* Giữ không gian lỗi */
+  visibility: hidden; /* Ẩn lỗi nhưng vẫn chiếm chỗ */
+}
+
+.is-invalid ~ .invalid-feedback {
+  visibility: visible; /* Khi có lỗi, hiển thị */
+}
+

@@ -1,0 +1,29 @@
+.card {
+    border: 1px solid #ccc;
+    border-radius: 0px;
+    overflow: hidden; /* Ngăn ảnh bị tràn ra ngoài */
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .card:hover {
+    transform: scale(1.05); /* Phóng to cả card */
+  }
+  
+  /* Nếu chỉ muốn phóng to ảnh bên trong card */
+  .card img {
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .card:hover img {
+    transform: scale(1.1); /* Phóng to ảnh khi hover */
+  }
+
+  .pagination-container {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+.card-title {
+  font-size: 1vw
+}
+  

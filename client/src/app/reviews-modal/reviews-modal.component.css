@@ -1,0 +1,15 @@
+.star-rating {
+    display: flex;
+    gap: 5px;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+  .star-rating span {
+    color: #ccc;
+  }
+  
+  .star-rating span.filled {
+    color: gold;
+  }
+  

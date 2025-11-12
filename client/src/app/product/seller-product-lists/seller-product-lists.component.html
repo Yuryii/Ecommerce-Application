@@ -1,0 +1,65 @@
+<div >
+    <div class="card p-4 mt-4 mb-3">
+        <form [formGroup]="sellerproductForm" (ngSubmit)="onSubmit()">
+            <div class="d-flex justify-content-between row">
+                <div class="mb-2 col-3">
+                    <input type="text" class="form-control rounded-pill" formControlName="searchResult" placeholder="Nhập tên sản phẩm ở đây">
+                </div>
+                <div class="mb-2 col-3">
+                    <select class="form-select rounded-pill me-2" formControlName="categoryId">
+                        <option disabled selected >Chọn danh mục</option>
+                        <option *ngFor="let category of categories" [value]="category.id">{{category.name}}</option>
+                    </select>
+                </div>
+                <div class="mb-2 col-4">
+                    <div class="d-flex align-items-center">
+                        <p class="text-muted mb-0">Sắp xếp</p>
+                    <select class="form-select ms-2" style="width: 200px" formControlName="orderBy">
+                        <option *ngFor="let orderby of orderOptions; let i = index" [value]="orderby.value" [selected]="i === 0">{{orderby.label}}</option>
+                    </select>
+                    </div>
+                </div>
+                <!-- <div class="mb-2 col-2">
+                    <input type="text" class="form-control rounded-pill" placeholder="Trạng thái">
+                </div> -->
+                <div class="mb-2 col-2">
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 me-4">Tìm kiếm</button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="bg-light mt-3 mb-3 d-flex justify-content-between">
+        <h4><strong>{{UserProducts.length}} sản phẩm</strong></h4>
+
+    </div>
+
+    <div class="card p-4 mt-2 mb-3" *ngFor="let product of UserProducts">
+        <div class="d-flex justify-content-start row">
+            <div class="text-muted col-5 d-flex justify-content-between">SKU: {{getSkuMain(product)?.id}} <span
+                    class="border-end"></span></div>
+            <div class="text-muted col-3 d-flex justify-content-between">Ngày tạo: {{product.createdAt | date}} <span
+                    class="border-end"></span></div>
+            <div class="text-muted col-3">Cập nhật vào: {{product.modifiedAt | timeago}}</div>
+        </div>
+        <hr />
+        <div class="d-flex justify-content-start">
+            <div class="d-flex justify-content-start align-items-center">
+                <div class="p-2 w-25">
+                    <img [src]="getMainImageUrl(product)" [alt]="product.productDescription" />
+                </div>
+                <div class="p-3 d-flex flex-column">
+                    <h5><strong>{{product.productName}}</strong></h5>
+                    <span>Danh mục: <strong>{{getCategoryName(product.categoryId) | async}}</strong></span>
+                    <span>Số lượng: <strong>{{getSkuMain(product)?.quantity}}</strong></span>
+                    <span>Giá gốc: <strong>{{getSkuMain(product)?.price}} VND</strong></span>
+                    <span>Đang giảm giá: <strong>{{(getSkuMain(product)?.discount ?? 0) * 100}}%</strong></span>
+                    <span>Giá sau khi giảm: <strong>{{(getSkuMain(product)?.price ?? 0) - (getSkuMain(product)?.price ?? 0) * ((getSkuMain(product)?.discount ?? 0) / 100)}} VND</strong></span>
+                </div>
+            </div>
+            <div class="d-flex justify-content-end align-items-end">
+                <div class="d-flex align-items-center">
+                    <button (click)="deleteProduct(product.id)" class="btn btn-danger rounded-pill px-5">Xóa</button>
+                </div>
+            </div>
+        </div>
+    </div>

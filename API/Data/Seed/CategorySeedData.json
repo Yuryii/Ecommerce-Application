@@ -1,0 +1,88 @@
+[
+    {
+        "Name": "Thời trang nam",
+        "Description": "Là danh mục dành cho thời trang nam",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/Th%E1%BB%9Di_trang_nam_byewnm.png"
+    },
+    {
+        "Name": "Thời trang nữ",
+        "Description": "Là danh mục dành cho thời trang nữ",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/Th%E1%BB%9Di_trang_n%E1%BB%AF_jxbkyi.png"
+    },
+    {
+        "Name": "Đồ chơi",
+        "Description": "Là danh mục dành cho đồ chơi",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/%C4%90%E1%BB%93_ch%C6%A1i_v%C3%A0_tr%C3%B2_ch%C6%A1i_zhrezo.png"
+    },
+    {
+        "Name": "Văn phòng",
+        "Description": "Là danh mục dành cho văn phòng",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474915/V%C4%83n_ph%C3%B2ng_yljmx8.png"
+    },
+    {
+        "Name": "Thú nuôi",
+        "Description": "Là danh mục dành cho thú nuôi",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/Th%C3%BA_nu%C3%B4i_bvpuco.png"
+    },
+    {
+        "Name": "Trang sức",
+        "Description": "Là danh mục dành cho trang sức",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/Trang_s%E1%BB%A9c_qekqpx.png"
+    },
+    {
+        "Name": "Thể thao",
+        "Description": "Là danh mục dành cho thể thao",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/Th%E1%BB%83_thao_v%C3%A0_d%C3%A3_ngo%E1%BA%A1i_sodevg.png"
+    },
+    {
+        "Name": "Thiết bị âm thanh",
+        "Description": "Là danh mục dành cho thiết bị âm thanh",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/Thi%E1%BA%BFt_b%E1%BB%8B_%C3%A2m_thanh_lnycb1.png"
+    },
+    {
+        "Name": "Đồ điện tử",
+        "Description": "Là danh mục dành cho đồ điện tử",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/%C4%90%E1%BB%93_%C4%91i%E1%BB%87n_t%E1%BB%AD_y7vjk7.png"
+    },
+    {
+        "Name": "Đồ dùng nhà cửa",
+        "Description": "Là danh mục dành cho đồ dùng nhà cửa",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474914/%C4%90%E1%BB%93_d%C3%B9ng_nh%C3%A0_c%E1%BB%ADa_q6ky1t.png"
+    },
+    {
+        "Name": "Sách",
+        "Description": "Là danh mục dành cho sách",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474913/S%C3%A1ch_li0mvc.png"
+    },
+    {
+        "Name": "Điện thoại",
+        "Description": "Là danh mục dành cho điên thoại",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474913/%C4%90i%E1%BB%87n_tho%E1%BA%A1i_a5h2hv.png"
+    },
+    {
+        "Name": "Phụ kiện ô tô",
+        "Description": "Là danh mục dành cho phụ kiện ô tô",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474913/Ph%E1%BB%A5_ki%E1%BB%87n_%C3%B4_t%C3%B4_s4c9cs.png"
+    },
+    {
+        "Name": "Cho trẻ nhỏ",
+        "Description": "Là danh mục dành cho trẻ nhỏ",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474913/Cho_tr%E1%BA%BB_nh%E1%BB%8F_vrhn88.png"
+    },
+    {
+        "Name": "Điện gia dụng",
+        "Description": "Là danh mục dành cho điện gia dụng",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474913/%C4%90i%E1%BB%87n_gia_d%E1%BB%A5ng_mohllp.png"
+    },
+    {
+        "Name": "Nước hoa",
+        "Description": "Là danh mục dành cho nước hoa",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474913/N%C6%B0%E1%BB%9Bc_hoa_xy0rux.png"
+    },
+    {
+        "Name": "Âm nhạc",
+        "Description": "Là danh mục dành cho âm nhạc",
+        "ImageUrl": "https://res.cloudinary.com/dwbtaodki/image/upload/v1742474913/%C3%82m_nh%E1%BA%A1c_dnwk2q.png"
+    }
+    
+]

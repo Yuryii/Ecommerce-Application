@@ -1,0 +1,30 @@
+<div style="min-height: 60px">
+  <ng-container *ngIf="type !== 'textarea'; else textareaField">
+    <input
+    type="{{type}}"
+    class="form-control rounded-2"
+    placeholder="{{label}}"
+      [formControl]="control"
+    [class.is-invalid]="ngControl.touched && ngControl.invalid"
+  />
+  </ng-container>
+  <ng-template #textareaField>
+    <textarea
+      [formControl]="control" 
+      class="form-control"
+      placeholder="{{label}}"
+      [class.is-invalid]="ngControl.touched && ngControl.invalid">
+    </textarea>
+  </ng-template>
+  <div class="invalid-feedback" *ngIf="control.errors?.['required']">{{label}} đang để trống</div>
+  <div class="invalid-feedback" *ngIf="control.errors?.['minlength']">
+    {{label}} phải ít nhất {{control.errors?.['minlength'].requiredLength}} ký tự
+  </div>
+  <div class="invalid-feedback" *ngIf="control.errors?.['maxlength']">
+    {{label}} phải nhiều nhất {{control.errors?.['maxlength'].requiredLength}} ký tự
+  </div>
+  <div class="invalid-feedback" *ngIf="control.errors?.['noMatching']">
+    Mật khẩu không khớp
+  </div>
+</div>
+

@@ -1,0 +1,229 @@
+<div class="container">
+  <div
+    class="card p-3 d-flex flex-row align-items-start justify-content-between mb-1"
+  >
+    <div class="col-5">
+      <div class="d-flex align-items-center">
+        <img
+          [src]="memberDetail?.photoUrl"
+          alt="Logo"
+          class="rounded-circle"
+          width="80"
+          height="80"
+        />
+        <div class="ms-3">
+          <h5 class="mb-1">
+            <strong
+              >{{ memberDetail?.firstName }}&nbsp;{{
+                memberDetail?.lastName
+              }}</strong
+            >
+          </h5>
+          <!-- <small class="text-muted">Online 2 phút trước</small> -->
+        </div>
+      </div>
+      <div class="mt-3">
+        <button *ngIf="!isFollowed" class="btn btn-outline-primary btn-sm me-2" (click)="submitAddFollow()">+ Theo Dõi</button>
+        <button *ngIf="isFollowed" class="btn btn-outline-danger btn-sm me-2" (click)="submitDeleteFollow()">- Bỏ Theo Dõi</button>
+        <button class="btn btn-outline-secondary btn-sm me-2" (click)="navigateToChatMessage()">💬 Chat</button>
+        <button *ngIf="shopid !== originUser?.id && checkReview() == true" (click)="openReviewModal()" class="btn btn-outline-info btn-sm">
+          <i class="fa fa-star"></i> Đánh giá
+        </button>
+        <button *ngIf="checkReview() == false" (click)="openReviewModal(Userreview)" class="btn btn-outline-danger btn-sm">
+          <i class="fa fa-star"></i> Xem đánh giá của bạn
+        </button>
+      </div>
+    </div>
+
+    <div class="col-7 row text-muted align-items-center justify-content-center">
+      <div class="col-6">
+        <div class="mb-3">
+          <b>Sản Phẩm:</b>&nbsp;<span class="text-danger">{{
+            memberDetail?.productCount
+          }}</span>
+        </div>
+        <div class="mb-3">
+          <b>Đang Theo:</b>&nbsp;<span class="text-danger">{{FollowersAndShopFollowers?.shopFollowers}}</span>
+        </div>
+        <div class="mb-3">
+          <b>Người Theo Dõi:</b>&nbsp;<span class="text-danger">{{FollowersAndShopFollowers?.followers}}</span>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="mb-3">
+          <b>Đánh Giá:</b>&nbsp;<span class="text-danger"
+            >{{decimalRating}} sao ({{shopReviews.length}} lượt đánh giá)</span
+          >
+        </div>
+        <div class="mb-3">
+          <b>Tỉ Lệ Phản Hồi Chat:</b>&nbsp;<span class="text-danger"
+            >91% (Trong Vài Giờ)</span
+          >
+        </div>
+        <div class="mb-3">
+          <b>Tham Gia:</b>&nbsp;<span class="text-danger">{{
+            memberDetail?.createdAt | timeago
+          }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="p-3 mb-3 row">
+    <!-- Sidebar -->
+    <div class="col-md-3 card p-4">
+      <form [formGroup]="productMemberDetailForm" (ngSubmit)="onSubmit()">
+        <!-- Danh mục -->
+        <a
+          class="d-flex justify-content-between align-items-center header-toggle"
+          (click)="toggleCollapse()"
+        >
+          <h6 class="mt-3"><strong>Danh mục</strong></h6>
+          <i
+            class="fa"
+            [ngClass]="isCategoryCollapse ? 'fa-chevron-down' : 'fa-chevron-up'"
+          ></i>
+        </a>
+        <div [collapse]="isCategoryCollapse!" class="mt-2 mx-1">
+          <div
+            *ngFor="let category of categories"
+            class="d-flex justify-content-start"
+          >
+            <input
+              class="item"
+              [value]="category.id"
+              type="radio"
+              name="categoryId"
+            />
+            <div class="mx-2">{{ category.name }}</div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <!-- Product List -->
+    <div class="col-md-9">
+      <div class="row justify-content-start">
+        <div
+          *ngFor="let product of UserProducts"
+          class="col-lg-3 col-md-4 col-sm-6 col-12 mb-3"
+        >
+          <div class="card product-card">
+            <a
+              (click)="NavigateToProductDetail(product.id)"
+              class="card-body text-center"
+              style="cursor: pointer"
+            >
+              <img
+                class="card-img-top"
+                [src]="getMainUrlImage(product)"
+                alt="getProductName(product)"
+              />
+              <h6 class="card-title mt-2">
+                <strong
+                  >{{ product.productName | slice : 0 : 12
+                  }}{{ product.productName.length > 15 ? "..." : "" }}</strong
+                >
+              </h6>
+              <p class="card-text">
+                <strong>{{ productAddresses$.get(product.id) | async }}</strong>
+              </p>
+              <p class="card-text">
+                Giá:
+                <strong>{{
+                  product.skUs[0].price -
+                    product.skUs[0].discount * product.skUs[0].price
+                }}</strong>
+              </p>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="d-flex justify-content-center mt-3 w-100" *ngIf="pagination">
+        <pagination
+          class="pagination-container"
+          [boundaryLinks]="true"
+          [totalItems]="pagination.totalItems"
+          [itemsPerPage]="pagination.itemsPerPage"
+          [(ngModel)]="pagination.currentPage"
+          (pageChanged)="pageChanged($event)"
+          previousText="&lsaquo;"
+          nextText="&rsaquo;"
+          firstText="&laquo;"
+          lastText="&raquo;"
+        >
+        </pagination>
+      </div>
+    </div>
+
+    <div class="card mt-3 p-4">
+      <h4><strong>Đánh giá shop</strong></h4>
+      <span *ngIf="shopReviews.length > 0" class="text-muted text-info">Hiện tại có {{shopReviews.length}} lượt đánh giá</span>
+      <h5 *ngIf="shopReviews.length === 0" class="text-center">Hiện tại chưa có đánh giá nào</h5>
+
+      <div class="review-card mb-3" *ngFor="let review of shopReviews">
+        <div class="d-flex justify-content-between">
+          <div class="review-header d-flex justify-content-start">
+            <img
+              style="width: 15%; object-fit: cover"
+              class="rounded-circle"
+              [src]="UserProfiles.get(review.buyerId)?.photoUrl"
+              alt="User Review"
+            />
+            <div class="d-flex flex-column align-items-start">
+              <div class="d-flex justify-content-start align-items-center">
+                <span class="review-user me-2"
+                  >{{ UserProfiles.get(review.buyerId)?.firstName }}&nbsp;{{
+                    UserProfiles.get(review.buyerId)?.lastName
+                  }}</span>
+                <div *ngIf="!review.isModified" class="review-date">{{ review.createdAt | timeago }}</div>
+                <div *ngIf="review.isModified" class="review-date">{{ review.modifiedAt | timeago }}</div>
+              </div>
+              <span class="rating">
+                <ng-container
+                  *ngFor="
+                    let star of [].constructor(review.rating);
+                    let i = index
+                  "
+                >
+                  ★
+                </ng-container>
+                <ng-container
+                  *ngFor="
+                    let star of [].constructor(5 - review.rating);
+                    let i = index
+                  "
+                >
+                  ☆
+                </ng-container>
+              </span>
+            </div>
+          </div>
+          <div *ngIf="review.buyerId == originUser?.id" class="btn-group" dropdown>
+            <a dropdownToggle class="" aria-controls="dropdown-basic">
+              <i class="fa fa-caret-down"></i>
+            </a>
+            <ul
+              id="dropdown-basic"
+              *dropdownMenu
+              class="dropdown-menu"
+              role="menu"
+              aria-labelledby="button-basic"
+            >
+              <li role="menuitem">
+                <a class="dropdown-item" (click)="openReviewModal(review)"
+                  >Chỉnh sửa</a
+                >
+              </li>
+              <li role="menuitem">
+                <a class="dropdown-item" (click)="submitDeleteReview()">Xóa</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="review-content">
+          <p [innerHTML]="review.reviewDescription | linebreaks"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="container">
+  <div class="p-4">
+    <h4 class="fw-bold">Danh mục đa dạng</h4>
+    <p class="text-muted">Danh mục sản phẩm đa dạng, từ mới đến đã qua sử dụng. Hơn 1.000 sản phẩm được cập nhật mỗi tuần.</p>
+  </div>
+
+  <div class="category-container">
+    <button class="prev" (click)="prevPage()">❮</button>
+    
+    <div class="category-grid">
+      <a *ngFor="let category of pagedCategories" class="category-item" (click)="navigateToProductSearchResult(category.id)">
+        <img [src]="category.imageUrl" [alt]="category.name" class="category-img">
+        <div class="category-title">{{ category.name }}</div>
+      </a>
+    </div>
+    
+    <button class="next" (click)="nextPage()">❯</button>
+  </div>
+  
+  
+</div>

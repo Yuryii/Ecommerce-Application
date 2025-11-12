@@ -1,0 +1,156 @@
+<div class="container col-10">
+  <h2 class="mb-3"><strong>Đăng bán</strong></h2>
+  <p>Mô tả các mặt hàng một cách trung thực và nhận được khoản thanh toán đảm bảo 100%.</p>
+
+  <div class="card p-4 mt-4">
+    <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+      <div class="mb-2">
+        <label class="form-label"><strong>Tên sản phẩm:</strong></label>
+        <app-text-input [label]="'Tên sản phẩm'" [type]="'text'" formControlName="productName"></app-text-input>
+      </div>
+      <div class="mb-3">
+        <label class="form-label"><strong>Mô tả sản phẩm:</strong></label>
+        <app-text-input [label]="'Mô tả sản phẩm'" type="textarea"
+          formControlName="productDescription"></app-text-input>
+      </div>
+
+      <div class="mb-3 col-6">
+        <label class="form-label"><strong>Danh mục</strong></label>
+        <select class="form-select" formControlName="categoryId">
+          <option value="" disabled selected><strong>Chọn danh mục</strong></option>
+          <option *ngFor="let category of categories" [value]="category.id">{{ category.name }}</option>
+        </select>
+      </div>
+
+      <div class="mb-3 col-6 d-flex justify-content-between" *ngIf="sellingPlaces.length === 0">
+        <label class="form-label text-danger"><strong>Bạn cần phải thêm địa chỉ để chọn nơi bán</strong></label>
+        <a routerLink="/user/dashboard">Hãy vào đây để đăng ký</a>
+      </div>
+
+      <div class="mb-3 col-6" *ngIf="sellingPlaces.length > 0">
+        <label class="form-label"><strong>Nơi bán:</strong></label>
+        <select class="form-select" formControlName="deliveryAddressId">
+          <option value="" disabled selected><strong>Chọn nơi bán hàng</strong></option>
+          <option *ngFor="let place of sellingPlaces" [value]="place.id">{{place.suggestiveName}}</option>
+        </select>
+      </div>
+
+      <div formArrayName="sKUs">
+        <div *ngFor="let sku of sKUs?.controls; let i = index" [formGroupName]="i" class="border p-2 my-2">
+          <div class="mb-2 col-4">
+            <div class="form-check form-switch mb-3 flex" *ngIf="sKUs.controls.length > 1">
+              <input class="form-check-input w-3" type="checkbox" formControlName="isMain"
+                (change)="onMainSKUChange(i)"> <!-- Gọi hàm khi có thay đổi -->
+              <label class="form-check-label"><strong>Mặt hàng chính</strong></label>
+              <mat-icon matTooltip="Chọn mặt hàng chính để đăng lên, chỉ có thể chọn duy nhất một mặt hàng chính"
+                class="tooltip-icon">❓</mat-icon>
+            </div>
+          </div>
+
+          <div class="mb-3 col-2">
+            <label><strong>Loại mặt hàng:</strong></label>
+            <app-text-input [label]="'Mặt hàng'" [type]="'text'" formControlName="type"></app-text-input>
+          </div>
+
+          <div class="mb-3 preview-wrapper">
+            <div class="text-danger font-weight-bold">Lưu ý 1: Ảnh mặt hàng đầu tiên sẽ là mặt hàng chính để hiển thị
+              sản phẩm
+              <div class="text-info font-weight-bold">Lưu ý 2: Có thể nhấp thả ảnh để thay đổi vị trí của từng ảnh</div>
+            </div>
+            <div class="preview-container" cdkDropList (cdkDropListDropped)="drop($event, sku)">
+              <!-- Danh sách ảnh preview -->
+              <div *ngFor="let file of sku.get('sKUFiles')?.value; let i = index" cdkDrag>
+                <ngx-dropzone-image-preview [file]="file" [removable]="true"
+                  (removed)="onRemoveFiles(i, getSKUType(sku))">
+                </ngx-dropzone-image-preview>
+              </div>
+
+              <!-- Khu vực kéo thả -->
+
+              <ngx-dropzone (change)="onSelect($event, sku)" class="dropzone">
+                <ngx-dropzone-label>
+                  Kéo & Thả ảnh vào đây hoặc nhấn vào để chọn File
+                </ngx-dropzone-label>
+
+              </ngx-dropzone>
+            </div>
+          </div>
+
+          <div class="mt-3 d-flex justify-content-between">
+            <div class="mb-3 d-flex align-items-center">
+              <label class="me-2"><strong>Cân nặng: </strong></label>
+              <input type="number" class="form-control text-center" style="width: 30%" formControlName="weight"> gram
+            </div>
+  
+            <div class="mb-3 d-flex align-items-center">
+              <label class="me-2"><strong>Chiều dài: </strong></label>
+              <input type="number" class="form-control text-center" style="width: 30%" formControlName="length">cm
+            </div>
+  
+            <div class="mb-3 d-flex align-items-center">
+              <label class="me-2"><strong>Chiều rộng: </strong></label>
+              <input type="number" class="form-control text-center" style="width: 30%" formControlName="width">cm
+            </div>
+  
+            <div class="mb-3 d-flex align-items-center">
+              <label class="me-2"><strong>Chiều cao: </strong></label>
+              <input type="number" class="form-control text-center" style="width: 30%" formControlName="height">cm
+            </div>
+          </div>
+
+          
+          
+
+          <div class="mb-3 col-2">
+            <label><strong>Số lượng:</strong></label>
+            <div class="btn-group" role="group">
+              <button type="button" class="btn btn-light" (click)="decreaseQuantity(sku)">-</button>
+              <input type="number" class="form-control text-center" formControlName="quantity" />
+              <button type="button" class="btn btn-light" (click)="increaseQuantity(sku)">+</button>
+            </div>
+          </div>
+          <div class="mb-3 col-2 d-flex align-items-center">
+            <label><strong>Giá:</strong></label>
+            <input type="number" formControlName="price" class="form-control text-center p-2">
+            <label>đồng</label>
+          </div>
+
+          <div class="mb-3 col-4 d-flex align-items-center">
+            <label><strong>Giảm giá mặt hàng: </strong></label>
+            <div class="col-3 d-flex align-items-center">
+              <input type="number" formControlName="discount" class="form-control"> %
+            </div>
+            <mat-icon matTooltip="Giảm hóa mặt hàng theo phần trăm giá sản phẩm (Không bắt buộc)"
+              class="tooltip-icon">❓</mat-icon>
+          </div>
+
+          <div class="mb-3 col-3 d-flex align-items-center">
+            <label><strong>Giá sau khi giảm:</strong></label>
+            <label><strong>{{sku.get('price')?.value - (sku.get('price')?.value *
+                ((sku.get('discount')?.value/100)))}}</strong></label>
+          </div>
+
+          <div class="col-5 d-flex justify-content-between">
+            <div><strong>Bên trả chi phí vận chuyển: </strong></div>
+            <div><input type="radio" [value]="true" formControlName="isBuyerPay">Người mua</div>
+            <div><input type="radio" [value]="false" formControlName="isBuyerPay">Người bán</div>
+          </div>
+
+
+          <button *ngIf="sKUs.controls.length > 1" type="button" (click)="removeSKU(i)" class="btn btn-danger">Xóa loại
+            mặt hàng</button>
+        </div>
+      </div>
+
+      
+
+      <mat-icon matTooltip="Khi thêm loại mặt hàng khác, vui lòng chọn kỹ loại mặt hàng chính cho sản phẩm"
+        class="tooltip-icon"><strong class="text-danger">*</strong></mat-icon>
+      <button type="button" (click)="addSKU()" class="btn btn-primary my-3 mx-2">Thêm loại mặt hàng</button>
+      <button type="submit" [disabled]="productForm.invalid || sKUs.invalid" class="btn btn-success mx-2">Thêm sản
+        phẩm</button>
+
+
+    </form>
+  </div>
+</div>

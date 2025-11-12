@@ -1,0 +1,42 @@
+<div class="d-flex justify-content-center border-bottom">
+    <app-slides></app-slides>
+</div>
+
+<div class="container">
+    <div class="p-4">
+        <app-category-list></app-category-list>
+    </div>
+
+    <div class="mt-4 bg-white p-3">
+        <h4 class="fw-bold mt-2 ">Sản phẩm nổi bật</h4>
+        <div class="row row-cols-6 mt-4 g-3">
+            <div class="card" *ngFor="let product of products">
+                <a (click)="NavigateToProductDetail(product.id)" class="card-body" style="cursor: pointer;">
+                    <img class="card-img-top" [src]="getMainImageUrl(product)" alt="getProductName(product)">
+                    <h5 class="card-title text-center mt-3"><strong>{{product.productName | slice:0:12}}{{(product.productName).length > 15 ? '...' : '' }}</strong></h5>
+                    <p class="card-text text-center">{{productAddresses$.get(product.id) | async}}</p>
+                    <p class="card-text text-center">Giá: <strong>{{product.skUs[0].price - (product.skUs[0].discount * product.skUs[0].price)}}</strong></p>
+                </a>
+            </div>
+
+            <div class="d-flex justify-content-center mt-3 w-100" *ngIf="pagination">
+                <pagination
+                    class="pagination-container"
+                    [boundaryLinks]="true"
+                    [totalItems]="pagination.totalItems"
+                    [itemsPerPage]="pagination.itemsPerPage"
+                    [(ngModel)]="pagination.currentPage"
+                    (pageChanged)="pageChanged($event)"
+                    previousText="&lsaquo;"
+                    nextText="&rsaquo;"
+                    firstText="&laquo;"
+                    lastText="&raquo;">
+                </pagination>
+            </div>
+
+        </div>
+        <div class="text-center mt-4">
+            <button class="btn btn-primary" style="font-size: 1.0rem; padding: 0.5rem 10rem;"><strong class="text-light">Xem thêm</strong></button>
+        </div>
+    </div>
+</div>

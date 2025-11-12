@@ -1,0 +1,85 @@
+/* Hover đổi màu khi rê chuột vào tiêu đề danh mục */
+.header-toggle {
+    cursor: pointer;
+    color: black; /* Màu mặc định */
+    transition: color 0.3s;
+  }
+  
+  .header-toggle:hover {
+    color: var(--bs-primary); /* Màu khi hover */
+  }
+  
+  /* Đổi màu danh mục con */
+  .item {
+    color:  rgba(0, 0, 0, 0.488);
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    background-color: white;
+  }
+  
+  .item:hover {
+    color: var(--bs-primary);
+  }
+  
+  .product-card {
+    max-width: 200px; /* Giảm kích thước */
+    height: 300px; /* Định chiều cao cố định */
+    margin: auto; /* Căn giữa */
+    padding: 10px;
+    text-align: center;
+    transition: transform 0.3s ease-in-out;
+  }
+  .product-card:hover {
+    transform: scale(1.05); /* Phóng to cả card */
+  }
+  
+  .product-card img {
+    max-height: 140px; /* Giảm kích thước ảnh */
+    object-fit: contain; /* Hiển thị ảnh đẹp hơn */
+    transition: transform 0.3s ease-in-out;
+  }
+  .product-card:hover img {
+    transform: scale(1.1); /* Phóng to ảnh khi hover */
+  }
+  
+  .product-card h6 {
+    font-size: 14px; /* Giảm kích thước chữ */
+  }
+  
+  .product-card p {
+    font-size: 13px; /* Chữ nhỏ hơn */
+  }
+  
+  .review-card {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.rating {
+    color: #f39c12;
+}
+.review-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.review-user {
+    font-weight: bold;
+}
+.review-date {
+    color: #777;
+    font-size: 12px;
+}
+.review-content {
+    margin-top: 10px;
+}
+.review-images img {
+    width: 60px;
+    height: 60px;
+    border-radius: 5px;
+    margin-right: 5px;
+    object-fit: cover;
+}

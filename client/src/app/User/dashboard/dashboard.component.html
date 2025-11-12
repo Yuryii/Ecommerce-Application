@@ -1,0 +1,71 @@
+<div *ngIf="(accountService.currentUser$ | async) as user">
+  <div class="container row"  *ngIf="user && (userService.userWithDeliveryAddresses$ | async) as userWithDeliveryAddress">
+    <div class="col-12 d-flex ">
+      <div class="d-flex align-items-center gap-2 col-3">
+        <img class="avatar" [src]="[getAssetUrl(userWithDeliveryAddress.photoUrl)]" alt="">
+        <h6 class="fw-bold mb-0">{{ userWithDeliveryAddress.firstName }} {{ userWithDeliveryAddress.lastName }}</h6>
+      </div>
+      <div class="d-flex align-items-center p-4 rounded shadow-sm col-9 mb-4" style="background-color: white">
+        <ng-container *ngIf="activeId === '1' ">
+          <h5 class="fw-bold m-0">Hồ sơ của tôi</h5>
+        </ng-container>
+        <ng-container *ngIf="activeId === '7' ">
+          <h5 class="fw-bold m-0">Tất cả sản phẩm</h5>
+        </ng-container>
+        <ng-container *ngIf="activeId === '14' ">
+          <h5 class="fw-bold m-0">Đơn mua</h5>
+        </ng-container>
+        <ng-container *ngIf="activeId === '15' ">
+          <h5 class="fw-bold m-0">Đơn mua > Chi tiết đơn hàng</h5>
+        </ng-container>
+      </div>
+    </div>
+    <div class="col-3">
+      <div class="sidebar p-3">
+        <button *ngFor="let item of menuItems"
+                class="nav-button"
+                [class.active]="item.id === activeId"
+                (click)="navigate(item)">
+          <span class="icon" style="color: #B84743"><i [class]="item.icon"></i></span> {{ item.label }}
+          <span *ngIf="item.badge" class="badge bg-warning">{{ item.badge }}</span>
+        </button>
+
+        <hr>
+        <p class="fw-bold text-muted">Bán hàng</p>
+        <button *ngFor="let item of sellerItems"
+                class="nav-button"
+                [class.active]="item.id === activeId"
+                (click)="navigate(item)">
+          <span class="icon" style="color: #B84743"><i [class]="item.icon"></i></span> {{ item.label }}
+          <span *ngIf="item.badge" class="badge bg-warning">{{ item.badge }}</span>
+        </button>
+        <hr>
+
+        <p class="fw-bold text-muted">Mua hàng</p>
+        <button *ngFor="let item of buyerItems"
+                class="nav-button"
+                [class.active]="item.id === activeId"
+                (click)="navigate(item)">
+          <span class="icon" style="color: #B84743"><i [class]="item.icon"></i></span> {{ item.label }}
+          <span *ngIf="item.badge" class="badge bg-warning ">{{ item.badge }}</span>
+        </button>
+        <hr>
+
+        <p class="fw-bold text-muted">Cài đặt</p>
+        <button class="nav-button">
+          <span class="icon"><i class="fa fa-question-circle " style="color: #B84743"></i></span> Trung tâm trợ giúp
+        </button>
+        <button class="nav-button">
+          <span class="icon"><i class="fa fa-exclamation-triangle" style="color: #B84743"></i></span> Đóng góp ý kiến
+        </button>
+        <button class="nav-button" (click)="logout()">
+          <span class="icon"><i class="fa fa-sign-out" style="color: #B84743"></i></span> Đăng xuất
+        </button>
+      </div>
+    </div>
+    <div class="col-9" >
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+
+</div>

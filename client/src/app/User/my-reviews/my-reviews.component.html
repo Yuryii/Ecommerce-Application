@@ -1,0 +1,21 @@
+<div class="card p-4 mt-4 mb-3">
+    <h5><strong>Đánh giá người bán về bạn</strong></h5>
+</div>
+<span *ngIf="shopReviews.length > 0" class="text-muted text-info">Hiện tại có {{shopReviews.length}} lượt đánh giá</span>
+  <h5 *ngIf="shopReviews.length === 0" class="text-center">Hiện tại chưa có đánh giá nào</h5>
+<div *ngFor="let review of shopReviews" class="card mt-4 p-3">
+  
+    <div class="d-flex align-items-start">
+      <img [src]="UserProfiles.get(review.buyerId)?.photoUrl" alt="avatar" class="rounded-circle me-3" style="width: 50px; height: 50px;">
+      <div>
+        <div class="d-flex justify-content-center align-items-center">
+          <h6 class="mb-1"><strong>{{ UserProfiles.get(review.buyerId)?.firstName }}&nbsp;{{
+            UserProfiles.get(review.buyerId)?.lastName}}</strong></h6>
+            <div *ngIf="!review.isModified" class="review-date ms-2">{{ review.createdAt | timeago }}</div>
+            <div *ngIf="review.isModified" class="review-date">{{ review.modifiedAt | timeago }}</div>
+        </div> 
+        
+          <p class="mb-0" [innerHTML]="review.reviewDescription | linebreaks"></p>
+      </div>
+    </div>
+  </div>

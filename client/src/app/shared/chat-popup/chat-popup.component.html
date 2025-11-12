@@ -1,0 +1,12 @@
+<!-- Nút Chat: ẩn khi đang mở pop-up -->
+<button class="chat-popup-btn" *ngIf="!isOpen" (click)="togglePopup()">
+  <i class="fa fa-comment"></i> Chat
+</button>
+
+<!-- Pop-up box -->
+<div class="popup-box" *ngIf="isOpen">
+  <div class="popup-header">
+    <button class="close-btn" (click)="togglePopup()"><i class="fa fa-times"></i></button>
+  </div>
+  <app-messages [chatWithId]="chatWithId"></app-messages>
+</div>

@@ -1,0 +1,26 @@
+<div class="shadow-sm p-3" style="background-color: white">
+  <tabset class="member-tabset">
+    <tab heading="Tất cả">
+      <app-order-template [orders]="orders"></app-order-template>
+    </tab>
+    <tab heading="Chờ thanh toán">
+
+    </tab>
+    <tab heading="Vận chuyển">
+      <app-order-template [orders]="orderReadyToPick"></app-order-template>
+    </tab>
+    <tab heading="Chờ giao hàng">
+      <app-order-template [orders]="orderStoring"></app-order-template>
+    </tab>
+    <tab heading="Hoàn thành">
+      <app-order-template [orders]="orderPicked"></app-order-template>
+    </tab>
+    <tab heading="Đã hủy">
+      <app-order-template [orders]="orderCancel"></app-order-template>
+    </tab>
+    <tab heading="Trả hàng/Hoàn tiền">
+      <app-order-template [orders]="orderReturn"></app-order-template>
+    </tab>
+  </tabset>
+</div>
+

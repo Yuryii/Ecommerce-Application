@@ -1,0 +1,86 @@
+<div class="modal-header">
+  <h4 class="modal-title pull-left text-center">{{ title }}</h4>
+  <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+    <span aria-hidden="true" class="visually-hidden">&times;</span>
+  </button>
+</div>
+<div class="modal-body">
+  <form #updateForm="ngForm" (ngSubmit)="isAddForm ? addDeliveryAddresses(updateForm) : updateDeliveryAddresses(updateForm)" class="p-4 d-flex flex-column gap-4">
+    <div class="d-flex align-items-center">
+      <label class="" style="font-size: 16px; width: 28%">
+        Tên địa chỉ gợi nhớ
+      </label>
+      <input [class.is-invalid]="suggestiveNameInput.invalid && suggestiveNameInput.touched" #suggestiveNameInput="ngModel" required placeholder="Tên địa chỉ gợi nhớ"  [(ngModel)]="model.suggestiveName" name="suggestiveName" type="text" class="form-control rounded-3">
+    </div>
+    <div class="d-flex align-items-center">
+      <label class="" style="font-size: 16px; width: 28%">
+        Tên đầy đủ của bạn
+      </label>
+      <input [class.is-invalid]="fullName.invalid && fullName.touched" #fullName="ngModel" required placeholder="Tên đầy đủ của bạn" [(ngModel)]="model.fullName" name="fullName" type="text" class="form-control rounded-3">
+    </div>
+    <div class="input-group">
+      <label class="" style="font-size: 16px; width: 22%">
+        Số điện thoại
+      </label>
+      <div class="input-group-prepend">
+        <span class="input-group-text" id="basic-addon1">+84</span>
+      </div>
+      <input
+        [class.is-invalid]="phoneNumber.invalid && phoneNumber.touched"
+        #phoneNumber="ngModel"
+        required
+        type="number"
+        class="form-control"
+        placeholder="Số điện thoại"
+        name="phoneNumber"
+        [(ngModel)]="model.phoneNumber"
+        aria-describedby="basic-addon1"
+      >
+    </div>
+    <div class="d-flex">
+      <label class="" style="font-size: 16px; width: 28%">
+        Tỉnh / thành phố
+      </label>
+      <select [class.is-invalid]="province.invalid && province.touched" #province="ngModel"  required class="form-select form-select-sm" [(ngModel)]="selectedProvince" (ngModelChange)="onProvinceChange($event)" name="selectedProvince">
+        <option [ngValue]="null" disabled selected >Chọn tỉnh / thành phố</option>
+        <option  *ngFor="let province of provinces" [ngValue]="province">
+          {{ province.ProvinceName }}
+        </option>
+      </select>
+    </div>
+    <div class="d-flex">
+      <label class="" style="font-size: 16px; width: 28%">
+        Quận / Huyện
+      </label>
+      <select [class.is-invalid]="district.invalid && district.touched" #district="ngModel" required class="form-select form-select-sm" [(ngModel)]="selectedDistrict" (ngModelChange)="onDistrictChange($event)" name="selectedDistrict">
+        <option [ngValue]="null" disabled selected>Chọn quận / Huyện</option>
+        <option  *ngFor="let district of districts; " [ngValue]="district">
+          {{ district.DistrictName }}
+        </option>
+      </select>
+    </div>
+    <div class="d-flex">
+      <label class="" style="font-size: 16px; width: 28%">
+        Phường / Xã
+      </label>
+      <select [class.is-invalid]="ward.invalid && ward.touched" #ward="ngModel" required class="form-select form-select-sm" [(ngModel)]="selectedWard" name="selectedWard">
+        <option [ngValue]="null" disabled selected>Chọn phường / Xã</option>
+        <option *ngFor="let ward of wards" [ngValue]="ward">
+          {{ ward.WardName }}
+        </option>
+      </select>
+    </div>
+    <div class="d-flex">
+      <label style="font-size: 16px; width: 28%;">Địa chỉ</label>
+      <textarea [class.is-invalid]="introduction.invalid && introduction.touched" #introduction="ngModel" required placeholder="Nhập địa chỉ" name="addressDescription" [(ngModel)]="model.addressDescription" class="form-control rounded-3"
+                rows="4"></textarea>
+    </div>
+    <div class="d-flex gap-4 justify-content-center">
+      <input   value="false" [(ngModel)]="model.isMain" name="isMain" type="checkbox" class="form-check-input">
+      <label>
+        Đặt làm địa chỉ mặc định
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary w-25 align-self-center" >{{buttonText}}</button>
+  </form>
+</div>

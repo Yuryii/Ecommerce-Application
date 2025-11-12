@@ -1,0 +1,182 @@
+<div class="row">
+  <div class="col-7">
+    <div class="p-3 rounded-3 shadow-sm mb-4" style="background-color: white;">
+      <h5><strong>{{ amountOfItems }} sản phẩm trong giỏ hàng</strong></h5>
+      <div class="d-flex align-items-center gap-3 mt-3">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [(ngModel)]="isChossedAll"
+          name="isChossedAll"
+          (change)="chooseDeleteAll()"
+        >
+        <p>Chọn tất cả</p>
+      </div>
+    </div>
+    <div class="p-3 rounded-3 shadow-sm mb-4" style="background-color: white;"
+         *ngFor="let userWithCartItem of userWithCartItems">
+      <div class="d-flex gap-3 align-items-center mb-3">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          (change)="selectDeleteUserId(userWithCartItem.userId)"
+          [checked]="isAllSku(userWithCartItem)"
+        >
+        <p>{{ userWithCartItem.firstName }} {{ userWithCartItem.lastName }}</p>
+        <div class="d-flex gap-1 align-items-center">
+          <i class="fa fa-star" style="color: #EB6E34"></i>
+          <i class="fa fa-star" style="color: #EB6E34"></i>
+          <i class="fa fa-star" style="color: #EB6E34"></i>
+          <i class="fa fa-star" style="color: #EB6E34"></i>
+          <i class="fa fa-star" style="color: #EB6E34"></i>
+        </div>
+        <p>({{ userWithCartItem.cartItems.length }} sản phẩm)</p>
+      </div>
+      <hr>
+      <!--      carts-->
+      <div class="d-flex align-items-center gap-3 mt-4" *ngFor="let cartItem of userWithCartItem.cartItems">
+        <input
+          type="checkbox"
+          class="form-check-input"
+          [checked]="selectedIds.includes(cartItem.productSKUWithAddressDTO.id!)"
+          (change)="selectDeleteSku(cartItem.productSKUWithAddressDTO.id!)"
+        >
+        <img [src]="cartItem.productSKUWithAddressDTO.photos[0].url" class="cartImage" alt="">
+        <div class="d-flex flex-column gap-2 parent-container w-100">
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="truncate-text">{{ cartItem.productName }}</p>
+            <i (click)="deleteCartItem(cartItem.productSKUWithAddressDTO.id!)" class="fa fa-trash-o delete-btn"
+               style="font-size: 17px"></i>
+          </div>
+          <p>Loại hàng: {{ cartItem.productSKUWithAddressDTO.type }} </p>
+          <div class="d-flex gap-5">
+            <p><strong>{{ userWithCartItem.firstName }} {{ userWithCartItem.lastName }}</strong></p>
+            <div class="d-flex align-items-center gap-2">
+              <i class="fa fa-map-marker"></i>
+              <p>{{ cartItem.productSKUWithAddressDTO.deliveryAddressDto.provinceName }}</p>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <h6><strong>{{ cartItem.productSKUWithAddressDTO.price }} vnđ</strong></h6>
+            <div class="d-flex gap-2 p-2 align-items-center">
+              <button *ngIf="cartItem.quantity > 1" class="btn-custom"
+                      (click)="decrease(cartItem.productSKUWithAddressDTO.id!)">-
+              </button>
+              <button *ngIf="cartItem.quantity === 1" class="btn-custom"
+                      (click)="deleteCartItem(cartItem.productSKUWithAddressDTO.id!)"><span><i
+                class="fa fa-trash-o" style="font-size: 17px"></i></span></button>
+              <input readonly type="text" class="form-control text-center input-qty" [(ngModel)]=cartItem.quantity>
+              <button class="btn-custom" (click)="increase(cartItem.productSKUWithAddressDTO.id!)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!--  -->
+    </div>
+  </div>
+  <div class="col-5">
+    <div *ngIf="isAlertShow" class="alert alert-dismissible alert-success mb-3">
+      <button (click)="closeAleart()" type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      <strong><span><i class="fa fa-shield"></i></span> Bảo vệ người mua</strong>
+      <p>Được hoàn tiền đầy đủ nếu hàng không như mô tả hoặc không được giao</p>
+    </div>
+    <div class="mb-3 p-3 rounded-2" style="background-color: white">
+      <div>
+        <div class="d-flex justify-content-between align-items-center">
+          <h6>GIAO HÀNG TỚI</h6>
+          <p class="btn btn-link"><span><i class="fa fa-edit"></i></span>Chỉnh sửa</p>
+        </div>
+        <hr class="my-3">
+        <div *ngIf="address != null">
+          <p><strong>{{ address.suggestiveName }} | {{ address.phoneNumber }}</strong></p>
+          <p class="mt-1">{{ address.addressDescription }}, {{ address.wardName }}
+            , {{ address.districtName }}, {{ address.provinceName }}</p>
+          <textarea
+            class="form-control mt-4"
+            placeholder="Lưu ý cho người bán hoặc đơn vị vận chuyển (không bắt buộc)"
+            [(ngModel)]="description"
+          ></textarea>
+        </div>
+      </div>
+    </div>
+    <div class="mb-3 p-3 rounded-2" style="background-color: white">
+      <div>
+        <div class="d-flex justify-content-between align-items-center">
+          <h6>TÓM TẮT ĐƠN HÀNG</h6>
+          <p class="btn btn-link"><span><i class="fa fa-edit"></i></span>Chỉnh sửa</p>
+        </div>
+        <hr class="my-3">
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <p>Tổng tiền hàng:</p>
+          <p>{{ totalPrice | currency:'VND':'symbol':'1.0-0' }}</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <p>Tổng tiền phí vận chuyển:</p>
+          <p>{{ total | currency:'VND':'symbol':'1.0-0' }}</p>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-2">
+          <p>Tổng số tiền:</p>
+          <p><strong>{{ totalAll | currency:'VND':'symbol':'1.0-0' }}</strong></p>
+        </div>
+        <hr class="my-5">
+        <div class="d-flex flex-column gap-3">
+          <h6><strong>Giảm giá</strong></h6>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex gap-2">
+              <img
+                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxOCIgaGVpZ2h0PSIxNCIgdmlld0JveD0iMCAwIDE4IDE0IiBmaWxsPSJub25lIj4KPHBhdGggZD0iTTExLjI0NTkgMy43OTEzNEwxMi4yMDg0IDQuNzUzODRMNi43NTQyNSAxMC4yMDhMNS43OTE3NSA5LjI0NTUxTDExLjI0NTkgMy43OTEzNFpNMi41ODM0MSAwLjU4MzAwOEgxNS40MTY3QzE2LjMwNzEgMC41ODMwMDggMTcuMDIwOSAxLjI5Njg2IDE3LjAyMDkgMi4xODcxN1Y1LjM5NTUxQzE2LjU5NTUgNS4zOTU1MSAxNi4xODc0IDUuNTY0NTIgMTUuODg2NiA1Ljg2NTM2QzE1LjU4NTggNi4xNjYyIDE1LjQxNjcgNi41NzQyMiAxNS40MTY3IDYuOTk5NjdDMTUuNDE2NyA3LjQyNTEzIDE1LjU4NTggNy44MzMxNSAxNS44ODY2IDguMTMzOTlDMTYuMTg3NCA4LjQzNDgzIDE2LjU5NTUgOC42MDM4NCAxNy4wMjA5IDguNjAzODRWMTEuODEyMkMxNy4wMjA5IDEyLjcwMjUgMTYuMzA3MSAxMy40MTYzIDE1LjQxNjcgMTMuNDE2M0gyLjU4MzQxQzIuMTU3OTYgMTMuNDE2MyAxLjc0OTk0IDEzLjI0NzMgMS40NDkxIDEyLjk0NjVDMS4xNDgyNiAxMi42NDU3IDAuOTc5MjQ4IDEyLjIzNzYgMC45NzkyNDggMTEuODEyMlY4LjYwMzg0QzEuODY5NTYgOC42MDM4NCAyLjU4MzQxIDcuODg5OTkgMi41ODM0MSA2Ljk5OTY3QzIuNTgzNDEgNi41NzQyMiAyLjQxNDQgNi4xNjYyIDIuMTEzNTcgNS44NjUzNkMxLjgxMjczIDUuNTY0NTIgMS40MDQ3IDUuMzk1NTEgMC45NzkyNDggNS4zOTU1MVYyLjE4NzE3QzAuOTc5MjQ4IDEuNzYxNzIgMS4xNDgyNiAxLjM1MzcgMS40NDkxIDEuMDUyODZDMS43NDk5NCAwLjc1MjAxOCAyLjE1Nzk2IDAuNTgzMDA4IDIuNTgzNDEgMC41ODMwMDhaTTIuNTgzNDEgMi4xODcxN1Y0LjIyNDQ3QzMuMDcwODIgNC41MDU1MiAzLjQ3NTYyIDQuOTA5OTggMy43NTcwNyA1LjM5NzE1QzQuMDM4NTIgNS44ODQzMyA0LjE4NjcgNi40MzcwNCA0LjE4NjcgNi45OTk2N0M0LjE4NjcgNy41NjIzMSA0LjAzODUyIDguMTE1MDIgMy43NTcwNyA4LjYwMjJDMy40NzU2MiA5LjA4OTM3IDMuMDcwODIgOS40OTM4MyAyLjU4MzQxIDkuNzc0ODhWMTEuODEyMkgxNS40MTY3VjkuNzc0ODhDMTQuOTI5MyA5LjQ5MzgzIDE0LjUyNDUgOS4wODkzNyAxNC4yNDMxIDguNjAyMkMxMy45NjE2IDguMTE1MDIgMTMuODEzNSA3LjU2MjMxIDEzLjgxMzUgNi45OTk2N0MxMy44MTM1IDYuNDM3MDQgMTMuOTYxNiA1Ljg4NDMzIDE0LjI0MzEgNS4zOTcxNUMxNC41MjQ1IDQuOTA5OTggMTQuOTI5MyA0LjUwNTUyIDE1LjQxNjcgNC4yMjQ0N1YyLjE4NzE3SDIuNTgzNDFaTTYuOTk0ODcgMy43OTEzNEM3LjY2MDYgMy43OTEzNCA4LjE5OCA0LjMyODc0IDguMTk4IDQuOTk0NDdDOC4xOTggNS42NjAyIDcuNjYwNiA2LjE5NzU5IDYuOTk0ODcgNi4xOTc1OUM2LjMyOTE0IDYuMTk3NTkgNS43OTE3NSA1LjY2MDIgNS43OTE3NSA0Ljk5NDQ3QzUuNzkxNzUgNC4zMjg3NCA2LjMyOTE0IDMuNzkxMzQgNi45OTQ4NyAzLjc5MTM0Wk0xMS4wMDUzIDcuODAxNzZDMTEuNjcxIDcuODAxNzYgMTIuMjA4NCA4LjMzOTE1IDEyLjIwODQgOS4wMDQ4OEMxMi4yMDg0IDkuNjcwNjEgMTEuNjcxIDEwLjIwOCAxMS4wMDUzIDEwLjIwOEMxMC4zMzk2IDEwLjIwOCA5LjgwMjE3IDkuNjcwNjEgOS44MDIxNyA5LjAwNDg4QzkuODAyMTcgOC4zMzkxNSAxMC4zMzk2IDcuODAxNzYgMTEuMDA1MyA3LjgwMTc2WiIgZmlsbD0iI0VCNkUzNCIvPgo8L3N2Zz4="
+                alt="voucher-discount" style="width: 25px;">
+              <p>Chợ DNTU voucher</p>
+            </div>
+            <div class="d-flex gap-2 align-items-center">
+              <button class="btn btn-outline-warning p-1" style="font-size: 10px">
+                Nhập voucher
+              </button>
+              <i class="fa fa-arrow-right voucher-btn"></i>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex gap-2">
+              <img
+                src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgiIGhlaWdodD0iMTgiIHZpZXdCb3g9IjAgMCAxOCAxOCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9InZ1ZXNheC9vdXRsaW5lL2VtcHR5LXdhbGxldCI+CjxnIGlkPSJ2dWVzYXgvb3V0bGluZS9lbXB0eS13YWxsZXRfMiI+CjxnIGlkPSJlbXB0eS13YWxsZXQiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTMuMzA1IDE3LjA2MjVINC42OTVDMi44Mjc1IDE3LjA2MjUgMS4zMTI1IDE1LjU0NzUgMS4zMTI1IDEzLjY4VjguNjMyNTJDMS4zMTI1IDYuNzY1MDIgMi44Mjc1IDUuMjUwMDIgNC42OTUgNS4yNTAwMkgxMy4zMDVDMTUuMTcyNSA1LjI1MDAyIDE2LjY4NzUgNi43NjUwMiAxNi42ODc1IDguNjMyNTJWOS43MTI1MkMxNi42ODc1IDEwLjAyIDE2LjQzMjUgMTAuMjc1IDE2LjEyNSAxMC4yNzVIMTQuNjFDMTQuMzQ3NSAxMC4yNzUgMTQuMTA3NSAxMC4zNzI1IDEzLjkzNSAxMC41NTI1TDEzLjkyNzUgMTAuNTZDMTMuNzE3NSAxMC43NjI1IDEzLjYyIDExLjA0IDEzLjY0MjUgMTEuMzI1QzEzLjY4NzUgMTEuODIgMTQuMTYgMTIuMjE3NSAxNC43IDEyLjIxNzVIMTYuMTI1QzE2LjQzMjUgMTIuMjE3NSAxNi42ODc1IDEyLjQ3MjUgMTYuNjg3NSAxMi43OFYxMy42NzI1QzE2LjY4NzUgMTUuNTQ3NSAxNS4xNzI1IDE3LjA2MjUgMTMuMzA1IDE3LjA2MjVaTTQuNjk1IDYuMzc1MDJDMy40NSA2LjM3NTAyIDIuNDM3NSA3LjM4NzUyIDIuNDM3NSA4LjYzMjUyVjEzLjY4QzIuNDM3NSAxNC45MjUgMy40NSAxNS45Mzc1IDQuNjk1IDE1LjkzNzVIMTMuMzA1QzE0LjU1IDE1LjkzNzUgMTUuNTYyNSAxNC45MjUgMTUuNTYyNSAxMy42OFYxMy4zNUgxNC43QzEzLjU2NzUgMTMuMzUgMTIuNjA3NSAxMi41MSAxMi41MTc1IDExLjQzQzEyLjQ1NzUgMTAuODE1IDEyLjY4MjUgMTAuMjA3NSAxMy4xMzI1IDkuNzY1MDNDMTMuNTIyNSA5LjM2NzUzIDE0LjA0NzUgOS4xNTAwMiAxNC42MSA5LjE1MDAySDE1LjU2MjVWOC42MzI1MkMxNS41NjI1IDcuMzg3NTIgMTQuNTUgNi4zNzUwMiAxMy4zMDUgNi4zNzUwMkg0LjY5NVoiIGZpbGw9IiNFQjZFMzQiLz4KPHBhdGggaWQ9IlZlY3Rvcl8yIiBkPSJNMS44NzUgOS44Njk5OUMxLjU2NzUgOS44Njk5OSAxLjMxMjUgOS42MTQ5OSAxLjMxMjUgOS4zMDc0OVY1Ljg4MDAzQzEuMzEyNSA0Ljc2MjUzIDIuMDE3NSAzLjc0OTk5IDMuMDYgMy4zNTI0OUw5LjAxNSAxLjEwMjQ5QzkuNjMgMC44Njk5ODkgMTAuMzEyNSAwLjk1MjUyNSAxMC44NDUgMS4zMjc1M0MxMS4zODUgMS43MDI1MyAxMS43IDIuMzEwMDIgMTEuNyAyLjk2MjUyVjUuODEyNTFDMTEuNyA2LjEyMDAxIDExLjQ0NSA2LjM3NTAxIDExLjEzNzUgNi4zNzUwMUMxMC44MyA2LjM3NTAxIDEwLjU3NSA2LjEyMDAxIDEwLjU3NSA1LjgxMjUxVjIuOTYyNTJDMTAuNTc1IDIuNjc3NTIgMTAuNDQgMi40MTUwMSAxMC4yIDIuMjUwMDFDOS45NiAyLjA4NTAxIDkuNjc1IDIuMDQ3NTEgOS40MDUgMi4xNTI1MUwzLjQ1IDQuNDAyNTFDMi44NDI1IDQuNjM1MDEgMi40MyA1LjIyNzUzIDIuNDMgNS44ODAwM1Y5LjMwNzQ5QzIuNDM3NSA5LjYyMjQ5IDIuMTgyNSA5Ljg2OTk5IDEuODc1IDkuODY5OTlaIiBmaWxsPSIjRUI2RTM0Ii8+CjxwYXRoIGlkPSJWZWN0b3JfMyIgZD0iTTE0LjcwMDMgMTMuMzQ5OUMxMy41Njc4IDEzLjM0OTkgMTIuNjA3OCAxMi41MDk5IDEyLjUxNzggMTEuNDI5OUMxMi40NTc4IDEwLjgwNzQgMTIuNjgyOCAxMC4yIDEzLjEzMjggOS43NTc0NkMxMy41MTUzIDkuMzY3NDYgMTQuMDQwMyA5LjE0OTk2IDE0LjYwMjggOS4xNDk5NkgxNi4xNjI4QzE2LjkwNTMgOS4xNzI0NiAxNy40NzUzIDkuNzU3NDMgMTcuNDc1MyAxMC40Nzc0VjEyLjAyMjVDMTcuNDc1MyAxMi43NDI1IDE2LjkwNTMgMTMuMzI3NCAxNi4xODUzIDEzLjM0OTlIMTQuNzAwM1pNMTYuMTQ3OCAxMC4yNzVIMTQuNjEwM0MxNC4zNDc4IDEwLjI3NSAxNC4xMDc4IDEwLjM3MjUgMTMuOTM1MyAxMC41NTI1QzEzLjcxNzggMTAuNzYyNSAxMy42MTI4IDExLjA0NzQgMTMuNjQyOCAxMS4zMzI0QzEzLjY4NzggMTEuODI3NCAxNC4xNjAzIDEyLjIyNDkgMTQuNzAwMyAxMi4yMjQ5SDE2LjE3MDNDMTYuMjY3OCAxMi4yMjQ5IDE2LjM1NzggMTIuMTM1IDE2LjM1NzggMTIuMDIyNVYxMC40Nzc0QzE2LjM1NzggMTAuMzY0OSAxNi4yNjc4IDEwLjI4MjUgMTYuMTQ3OCAxMC4yNzVaIiBmaWxsPSIjRUI2RTM0Ii8+CjxwYXRoIGlkPSJWZWN0b3JfNCIgZD0iTTEwLjUgOS41NjI1SDUuMjVDNC45NDI1IDkuNTYyNSA0LjY4NzUgOS4zMDc1IDQuNjg3NSA5QzQuNjg3NSA4LjY5MjUgNC45NDI1IDguNDM3NSA1LjI1IDguNDM3NUgxMC41QzEwLjgwNzUgOC40Mzc1IDExLjA2MjUgOC42OTI1IDExLjA2MjUgOUMxMS4wNjI1IDkuMzA3NSAxMC44MDc1IDkuNTYyNSAxMC41IDkuNTYyNVoiIGZpbGw9IiNFQjZFMzQiLz4KPC9nPgo8L2c+CjwvZz4KPC9zdmc+Cg=="
+                alt="your-balance" style="width: 25px;">
+              <p>Số dư của bạn</p>
+            </div>
+            <input class="form-control w-50" type="number" placeholder="Nhập số tiền">
+          </div>
+        </div>
+        <div class="d-flex flex-column gap-3 mt-5">
+          <h6><strong>Phương thức thanh toán</strong></h6>
+          <div (click)="select(payment.id)" *ngFor="let payment of payments"
+               class="d-flex gap-3 align-items-center justify-content-between p-3 border border-1 rounded-1 cursor"
+               [class.border-primary]="idSelected === payment.id">
+            <div class="d-flex gap-3 align-items-center">
+              <img
+                src="{{payment.imgUrl}}"
+                alt="COD" class="block" style="width: 30px; height: 30px;">
+              <div>
+                <h6>
+                  {{ payment.title }}
+                </h6>
+                <p>{{ payment.description }}</p>
+              </div>
+            </div>
+            <i class="fa text-primary" [class.fa-square-o]="idSelected != payment.id"
+               [class.fa-check-square-o]="idSelected === payment.id"></i>
+          </div>
+        </div>
+        <div class="d-flex flex-column gap-1 mt-5">
+          <h6><strong>Chi tiết thanh toán</strong></h6>
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <p>Tổng số tiền:</p>
+            <p><strong>{{ totalAll | currency:'VND':'symbol':'1.0-0' }}</strong></p>
+          </div>
+        </div>
+        <hr class="mt-4 mb-3">
+        <p>Tôi xác nhận đã kiểm tra đơn hàng và đồng ý với các <span><a class="text-primary text-underline-hover">điều khoản quy định</a></span>
+          của Chợ DNTU</p>
+        <button class="btn btn-danger w-100 rounded-5 mt-3" (click)="checkOut()">Thanh toán</button>
+      </div>
+    </div>
+  </div>
+</div>

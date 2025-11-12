@@ -1,0 +1,14 @@
+<div >
+  <input
+    type="text"
+    class="form-control rounded-5"
+    [class.is-invalid]="control.touched && control.invalid"
+    [formControl]="control"
+    placeholder="{{label}}"
+    bsDatepicker
+    [bsConfig]="bsConfig"
+  >
+  <div *ngIf="control.errors?.['required']" class="invalid-feedback">
+    {{label}}
+  </div>
+</div>

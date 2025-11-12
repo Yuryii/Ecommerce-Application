@@ -1,0 +1,36 @@
+<div class="modal-header">
+    <h4 class="modal-title pull-left">Đánh giá người bán</h4>
+    <button type="button" class="btn-close close pull-right" aria-label="Close" (click)="bsModalRef.hide()">
+      <span aria-hidden="true" class="visually-hidden">&times;</span>
+    </button>
+  </div>
+  
+  <div class="modal-body">
+    <div class="d-flex align-items-center">
+        <img class="me-2" [src]="avatarUrl" alt="shopName">
+        <h5><strong>{{ shopName }}</strong></h5>
+    </div>
+    
+    <!-- Star Rating -->
+    <div class="star-rating d-flex justify-content-center">
+      <span *ngFor="let star of [1,2,3,4,5]" (click)="setRating(star)" [class.filled]="star <= rating">
+        ★
+      </span>
+    </div>
+  
+    <!-- Review Text -->
+    <div class="form-group mt-3">
+      <label for="reviewText">Nhận xét của bạn:</label>
+      <textarea id="reviewText" class="form-control" rows="3" [(ngModel)]="reviewDescription"></textarea>
+    </div>
+    <span class="text text-danger mt-2" *ngIf="errorForReviewOneMore">{{errorForReviewOneMore}}</span>
+  </div>
+  
+  <div class="modal-footer">
+    <button type="button" class="btn btn-secondary" (click)="bsModalRef.hide()">Hủy</button>
+    <button *ngIf="oldReview == null" type="button" class="btn btn-primary" (click)="submitReview()">Gửi đánh giá</button>
+    <button *ngIf="oldReview != null" type="button" class="btn btn-primary" (click)="submitEditReview()">Sửa lại đánh giá</button>
+    <button *ngIf="oldReview != null" type="button" class="btn btn-light" (click)="submitDeleteReview()">Xóa đánh giá</button>
+
+  </div>
+  

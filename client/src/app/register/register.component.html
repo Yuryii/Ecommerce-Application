@@ -1,0 +1,60 @@
+<div class="row d-flex align-items-center">
+  <div class="col-8">
+    <img src="assets/backgroundregister.png">
+  </div>
+  <div class="col-4">
+    <form [formGroup]="registerForm" (ngSubmit)="registerForm.valid && register()"
+          style=" background-color: white" class=" p-4 rounded-3 d-flex gap-3 flex-column shadow-sm">
+      <h2 class="text-center">Đăng ký</h2>
+      <div class="d-flex gap-3">
+        <div>
+          <app-text-input [formControl]="$any(registerForm.controls['firstName'])" [type]="'text'" [label]="'Họ'"
+          ></app-text-input>
+          <app-text-input [formControl]="$any(registerForm.controls['lastName'])" [type]="'text'"
+                          [label]="'Tên'"></app-text-input>
+          <app-date-picker [formControl]="$any(registerForm.controls['dateOfBirth'])"
+                           [label]="'Ngày sinh'"></app-date-picker>
+        </div>
+        <div>
+          <app-text-input [formControl]="$any(registerForm.controls['userName'])" [type]="'text'"
+                          [label]="'Tài khoản'"></app-text-input>
+          <app-text-input [formControl]="$any(registerForm.controls['password'])" [type]="'password'"
+                          [label]="'Mật khẩu'"></app-text-input>
+          <app-text-input [formControl]="$any(registerForm.controls['confirmPassword'])" [type]="'password'"
+                          [label]="'Nhập lại mật khẩu'"></app-text-input>
+        </div>
+      </div>
+      <div class="d-flex gap-2">
+        <label>
+          <input formControlName="gender" value="Nam" type="radio" class="form-check-input">
+          Nam
+        </label>
+        <label>
+          <input formControlName="gender" value="Nu" type="radio" class="form-check-input">
+          Nữ
+        </label>
+        <label>
+          <input formControlName="gender" value="Khac" type="radio" class="form-check-input">
+          Khác
+        </label>
+      </div>
+      <button type="submit" (submit)="register()" class="btn btn-danger rounded-5 p-2 fw-bold" style="font-size: 16px">Đăng ký</button>
+      <p class="text-center mb-0 text-secondary">Hoặc</p>
+      <button class="button-white rounded-5 border p-2 text-secondary d-flex justify-content-center align-items-center"
+              style="background-color: white;">
+        <img class="me-3" src="./assets/phoneimage.jpg" style="width: 24px; height: 24px " alt="">Đăng ký với số điện
+        thoại
+      </button>
+      <button class="button-white rounded-5 border p-2 text-secondary d-flex justify-content-center align-items-center"
+              style="background-color: white;">
+        <img class="me-3" src="./assets/googleimage.jpg" style="width: 16px; height: 16px " alt="">Đăng ký với Google
+      </button>
+      <button class="button-white rounded-5 border p-2 text-secondary d-flex justify-content-center align-items-center"
+              style="background-color: white;">
+        <img class="me-3" src="./assets/facebookimage.jpg" style="width: 16px; height: 16px " alt="">Đăng ký Facebook
+      </button>
+      <p>Bạn đã có tài khoản của Chợ DNTU rồi? <a class="float-end text-danger text-decoration-underline" routerLink="/user/login">Đăng
+        nhập ngay nào!</a></p>
+    </form>
+  </div>
+</div>

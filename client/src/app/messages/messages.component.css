@@ -1,0 +1,33 @@
+
+  .chat-body {
+    flex: 1 1 auto;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .chat-messages {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding-right: 8px;
+    padding-bottom: 8px; /* để tránh tin nhắn đè lên input */
+  }
+  
+  .chat-input {
+    flex-shrink: 0;
+  }
+  
+  .chat-item:hover {
+    background-color: #e4e4e4;
+    cursor: pointer;
+  }
+
+  @keyframes fa-blink {
+    0% {opacity: 1;}
+    100% {opacity: 0.4;}
+  }
+  
+  .is-online {
+    animation: fa-blink 1.5s linear infinite;
+    color: rgb(1,189,42);
+  }

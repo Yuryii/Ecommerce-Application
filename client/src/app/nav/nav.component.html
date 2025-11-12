@@ -1,0 +1,39 @@
+<nav class="navbar navbar-expand-lg bg-primary fixed-top p-3" data-bs-theme="dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/product/product-list">CHỢ DNTU</a>
+    <input class="form-control w-50 p-2 rounded-3" type="search" placeholder="Tìm trên Chợ DNTU" [(ngModel)]="inputValue" (keyup.enter)="navigateToProductSearchResult()">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarColor02"
+            aria-controls="navbarColor02" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse w-25 d-flex justify-content-center" id="navbarColor02">
+      <ul class="navbar-nav d-flex align-items-center gap-4" *ngIf="(accountService.currentUser$ | async) as user">
+        <ng-container *ngIf="user && (userService.userWithDeliveryAddresses$ | async) as userWithDeliveryAddress">
+          <img [src]="getAssetUrl(userWithDeliveryAddress.photoUrl)" class="avatar" alt="Ảnh đại diện của thành viên CHỢ DNTU">
+          <a style="font-size: 16px;" class="nav-link me-1" routerLink="/user/dashboard">
+            {{ (userWithDeliveryAddress.firstName + ' ' + userWithDeliveryAddress.lastName) | slice:0:12 }}{{ (userWithDeliveryAddress.firstName + ' ' + userWithDeliveryAddress.lastName).length > 15 ? '...' : '' }}
+          </a>
+          <span style="height: 20px; width: 1px; background-color: gray"></span>
+        </ng-container>
+        <li class="nav-item">
+          <a routerLink="/cart" class="nav-link p-0" style="font-size: 25px; " ><i class="fa fa-shopping-cart"></i></a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link p-0 " style="font-size: 20px; margin-top: 5px" ><i class="fa fa-bell p-0"></i></a>
+        </li>
+      </ul>
+      <ul class="navbar-nav d-flex align-items-center gap-4" *ngIf="!(accountService.currentUser$ | async)">
+        <li class="nav-item">
+          <a class="nav-link" style="font-size: 16px;" routerLink="/user/register">Đăng kí</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link " style="font-size: 16px;" routerLink="/user/login">Đăng nhập</a>
+        </li>
+      </ul>
+        <li class="nav-item ">
+          <button (click)="navigateToLogin()" *ngIf="!(accountService.currentUser$ | async)" class="btn btn-danger px-4" style="font-size: 16px">Đăng bán</button>
+          <button (click)="navigateToAddProduct()" *ngIf="(accountService.currentUser$ | async)" class="btn btn-danger px-4" style="font-size: 16px">Đăng bán</button>
+        </li>
+    </div>
+  </div>
+</nav>

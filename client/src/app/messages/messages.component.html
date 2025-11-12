@@ -1,0 +1,126 @@
+<div class="d-flex text-dark bg-white" style="height: 60vh">
+  <!-- Sidebar -->
+  <div class="p-3 border-end bg-light" style="width: 300px; overflow-y: auto">
+    <h4 class="mb-3 fw-bold">Đoạn chat</h4>
+
+    <input
+      type="text"
+      class="form-control mb-3 rounded-pill px-3"
+      placeholder="Tìm kiếm"
+    />
+
+    <div *ngFor="let member of memberDetails">
+      <div
+        class="d-flex align-items-center chat-item rounded p-2 text-decoration-none text-dark"
+        (click)="selectMember(member.id)"
+      >
+        <img
+          class="rounded-circle"
+          [src]="member.photoUrl"
+          alt="(member.firstName ||) ''+' '+(member.lastName || '')"
+          style="width: 48px; height: 48px; object-fit: cover"
+        />
+        <div class="d-flex flex-column ms-2">
+          <h6 class="mb-0 fw-bold">{{(member.firstName || '')+' '+(member.lastName || '')}}</h6>
+            <small class="text-muted">{{member.lastMessage}}</small>
+        </div> </div
+      >
+    </div>
+
+    <!-- Thêm các đoạn chat khác nếu muốn -->
+  </div>
+
+  <!-- Main chat panel -->
+  <div class="flex-grow-1 d-flex flex-column">
+    <!-- Header -->
+    <div class="p-3 border-bottom d-flex align-items-center bg-white">
+      <img
+        class="rounded-circle"
+        [src]="selectedMember?.photoUrl"
+        alt="selectedMember?.firstName+' '+selectedMember?.lastName"
+        style="width: 48px; height: 48px; object-fit: cover"
+      />
+      <div class="d-flex flex-column ms-2">
+        <h5 class="mb-0 fw-bold">{{(selectedMember?.firstName || '')+' '+(selectedMember?.lastName || '')}}</h5>
+        <div class="d-flex align-items-center">
+          <span [class.is-online]="(presenceService.onlineUsers$ | async)?.includes(selectedMember?.userName || '')">
+            <i
+            class="fa fa-circle me-1"
+            style="font-size: 0.6rem"
+          ></i>
+          <small class="text-muted" *ngIf="(presenceService.onlineUsers$ | async)?.includes(selectedMember?.userName || '')">Đang hoạt động</small>
+          <small class="text-muted" *ngIf="!(presenceService.onlineUsers$ | async)?.includes(selectedMember?.userName || '')">Đã tắt hoạt động</small>
+          </span>
+          
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat content -->
+    <div class="flex-grow-1 p-3 chat-body d-flex flex-column">
+      <!-- Khung tin nhắn có thể cuộn -->
+      <div class="chat-messages flex-grow-1 overflow-auto mb-2 message-container">
+        <div *ngIf="(messsageService.messageThread$ | async)?.length === 0">
+          No messages yet... say hi by using the message box below
+        </div>
+        <div
+          *ngFor="let message of messsageService.messageThread$ | async"
+          [ngClass]="{ 'text-end': message.senderUserName == originUser?.userName}"
+        >
+          <small class="text-muted me-2 d-block">
+            <span class="fa fa-clock-o">{{
+              message.messageSent | timeago
+            }}</span>
+            <span
+              class="text-danger"
+              *ngIf="
+                !message.dateRead &&
+                message.senderUserName !== originUser?.userName
+              "
+              >(unread)</span
+            >
+            <span
+              class="text-success"
+              *ngIf="
+                message.dateRead &&
+                message.senderUserName !== originUser?.userName
+              "
+              >(read {{ message.dateRead | timeago }})</span
+            >
+          </small>
+          <div
+            class="d-inline-block p-2 mb-2 rounded"
+            [ngClass]="
+              message.senderUserName == originUser?.userName
+                ? 'bg-primary text-white'
+                : 'bg-light text-dark border'
+            "
+          >
+            {{ message.content }}
+          </div>
+        </div>
+      </div>
+      <!-- Chat input nằm ở đáy khung chat -->
+
+      <form #messageForm="ngForm" (ngSubmit)="sendMessage()" autocomplete="off">
+        <div
+          class="chat-input p-2 border-top bg-white d-flex justify-content-center align-items-center"
+        >
+          <input
+            name="messageContent"
+            class="form-control rounded-pill px-3"
+            placeholder="Aa"
+            [(ngModel)]="messageContent"
+          />
+          <button
+            [disabled]="!messageForm.valid"
+            class="ms-2 round rounded-circle p-1"
+            type="submit"
+          >
+            <i class="fa fa-paper-plane"></i>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

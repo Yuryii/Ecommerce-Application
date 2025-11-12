@@ -1,0 +1,43 @@
+.member-tabset .nav-tabs {
+  border-bottom: none; /* Bỏ line gạch dưới nav-tabs */
+}
+
+.member-tabset .nav-tabs .nav-link {
+  background-color: transparent; /* nền trong suốt */
+  border: none; /* bỏ hết border */
+  color: #666; /* màu chữ nhạt */
+  margin-right: 8px;
+  border-radius: 0; /* bỏ bo góc */
+}
+
+.member-tabset .nav-tabs .nav-link:hover {
+  background-color: transparent;
+  color: #333; /* hover màu chữ đậm hơn */
+}
+
+.member-tabset .nav-tabs .nav-link.active {
+  color: #E95420; /* active màu cam */
+  font-weight: 600;
+  border: none;
+  border-bottom: 3px solid #E95420; /* underline active */
+}
+
+.member-tabset .tab-content {
+  background: #fff;
+  border: none;
+  padding: 15px;
+}
+
+.image{
+  width: 100px;
+  height: 100px;
+}
+
+p{
+  margin-bottom: 0px;
+}
+.hover-cursor:hover{
+  cursor: pointer;
+}
+
+
